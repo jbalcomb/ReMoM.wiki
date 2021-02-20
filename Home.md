@@ -14,7 +14,7 @@ DOSBox Debug 0.74-3
 Clion  
 
 Compiler Options:  
-NOT combined strings?  
+NOT 'combine strings'?  
 ? Compile for Fast Code or Small Code ?  
 
 ---
