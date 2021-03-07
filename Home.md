@@ -8,10 +8,10 @@ x86 Assembly, 16-bit
 Large Memory Model
 
 IDA Pro v5.5
-IDA FLAIR/FLIRT  
+IDA FLAIR/FLIRT v4.9  
 IDA SDK  
 DOSBox Debug 0.74-3  
-Clion  
+CLion  
 
 Compiler Options:  
 NOT 'combine strings'?  
@@ -19,3 +19,12 @@ NOT 'combine strings'?
 
 ---
 
+###TBD:
+16-bit Assembly to 32-bit Assembly (?and/or 64-bit Assembly?)  
+* AX -> EAX -> RAX  
+* NEAR & FAR -> ?  
+BIOS Functions  
+DOS (Interrupt) Functions  
+Segmented-Memory to Flat-Memory  
+Memory Management: XMS/EMS to ?Virtual Memory?  
+Audio Interface Library: WTD?  
