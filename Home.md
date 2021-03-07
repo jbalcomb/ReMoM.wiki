@@ -21,8 +21,8 @@ NOT 'combine strings'?
 
 ###TBD:  
 * 16-bit Assembly to 32-bit Assembly (?and/or 64-bit Assembly?)  
-* * AX -> EAX -> RAX  
-* * NEAR & FAR -> ?  
+  * AX -> EAX -> RAX  
+  * NEAR & FAR -> ?  
 * BIOS Functions  
 * DOS (Interrupt) Functions  
 * Segmented-Memory to Flat-Memory  
