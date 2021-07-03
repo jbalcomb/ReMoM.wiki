@@ -50,7 +50,8 @@ Announce update in 'Master of Magic - Fans' Discord server
 HMS-PinkThad2  
 RPi-Devel  
 Night_Rider  
-VBVM Win98SE_Dev  
+VBVM Win98SE_Dev (BCpp30, BCpp5, Delphi7)  
+VBVM Win95B21c (UltraEdit)  
 HVVM OpenWatcom2  
 J:\STU-DASM\IDA55_MoM131\  
 J:\STU\DBWD\devel\Rasm_MoM\  
