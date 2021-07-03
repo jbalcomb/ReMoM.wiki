@@ -50,6 +50,8 @@ Announce update in 'Master of Magic - Fans' Discord server
 HMS-PinkThad2  
 RPi-Devel  
 Night_Rider  
+VBVM Win98SE_Dev  
+HVVM OpenWatcom2  
 J:\STU-DASM\IDA55_MoM131\  
 J:\STU\DBWD\devel\Rasm_MoM\  
 J:\STU-DASM\IDA55_MoM131\ => J:\STU\DBWD\devel\Rasm_MoM\_Dasm_Mom\IDA55_MoM131\  
