@@ -1,4 +1,6 @@
-# Disassembly (Dasm)
+# Work-Flow - Rasm_MoM131
+
+## Disassembly (Dasm)
 IDA .cfg
 Produce File -> ASM, INC, Map, List
 Close IDA  
@@ -6,20 +8,20 @@ Run script to switch IDA configuration files for output options (e.g., no commen
 Run script to produce files from IDA - ASM, INC, MAP, LST  
 Run script to copy IDA output files to DOSBox devel directory  
 
-# Reassembly (Rasm)
+## Reassembly (Rasm)
 Run `rescan` in DOSBox  
 Copy 'dseg' from LST to _dseglst.ASM  
 copy target segment from ASM to _seg<>.ASM  
 open _seg<>.ASM in NotePad++  
 Comment out IDA artifacts  
 
-# C/C++ & Assembly (Casm)
+## C/C++ & Assembly (Casm)
 Add segment definition to MRM_SEG.INC  
 Add MRM_A.INC  
 Add EXTRN  
 Add PUBLIC  
 
-# Configure & Build
+## Configure & Build
 Open MAKE1ASM.BAT in Notepad (Right-Click -> Edit)  
 Add _seg<>.ASM to MAKE1ASM.BAT  
 Run `rescan` in DOSBox  
@@ -28,12 +30,28 @@ Add _seg<>.ASM to MRM.RSP
 Run `MAKE_MRM.BAT` in DOSbox  
 Run `MRM.EXE` in DOSBox  
 
-# Publish
+## Publish
 Run script to copy DOSBox devel files to GitHub repo directory  
 Open GitBash for GitHub repo directory (Ctrl-Alt-D)  
 ...git status, git branch, git checkout, git add, git commit -m "<overview>" -m "<detail>" -m "<detail>, git push -u, git checkout develop, git merge, git push -u, git checkout main, git merge, git push -u, ...  
 
-# Announce
+## Announce
 Announce update in 'Master of Magic - Fans' Discord server  
 ?Announce update in 'Master of Magic' Realms-Beyond forum?  
 ?Announce update in 'MOO2' Discord server?  
+
+
+***
+
+***
+
+***
+
+HMS-PinkThad2  
+RPi-Devel  
+Night_Rider  
+J:\STU-DASM\IDA55_MoM131\  
+J:\STU\DBWD\devel\Rasm_MoM\  
+J:\STU-DASM\IDA55_MoM131\ => J:\STU\DBWD\devel\Rasm_MoM\_Dasm_Mom\IDA55_MoM131\  
+J:\STU-DASM\IDA55_MoM131\__MAGIC.asm => J:\STU\DBWD\devel\Rasm_MoM\_Dasm_Mom\IDA55_MoM131\__MAGIC.asm  
+J:\STU-DASM\IDA55_MoM131\__MAGIC.inc => J:\STU\DBWD\devel\Rasm_MoM\_Dasm_Mom\IDA55_MoM131\__MAGIC.inc  
