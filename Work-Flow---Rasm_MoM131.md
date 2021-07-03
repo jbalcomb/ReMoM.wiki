@@ -53,6 +53,8 @@ Night_Rider
 VBVM Win98SE_Dev (BCpp30, BCpp5, Delphi7)  
 VBVM Win95B21c (UltraEdit)  
 HVVM OpenWatcom2  
+J:\STU\WD\IDA55\  
+J:\STU\WD\IDA55\icd\stu_learning.idc  
 J:\STU-DASM\IDA55_MoM131\  
 J:\STU\DBWD\devel\Rasm_MoM\  
 J:\STU-DASM\IDA55_MoM131\ => J:\STU\DBWD\devel\Rasm_MoM\_Dasm_Mom\IDA55_MoM131\  
