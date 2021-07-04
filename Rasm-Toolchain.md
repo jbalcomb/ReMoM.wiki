@@ -28,5 +28,5 @@ There are some things I learned and then forgot.
 e.g.,  
 There was/is a real good reason why I moved to using a RSP file.  
 -It might be about BCC/TASM/TLINK defaults or about how many source files you can pass them on the command-line.  
-
-
+There was/is a real good reason why I moved to using BCC, instead of TASM and TLINK.  
+-This is likely because I am calling ASM from C. And, because I don't understand build and linking object files.  
