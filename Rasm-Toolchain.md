@@ -7,7 +7,17 @@ BCC
 TASM  
 TLINK  
 
-RSP file:  
+.RSP - response file:  
+Borland_C++_Version_3.1_Tools_and_Utilities_1992.pdf  
+Chapter 4 TLINK: The Turbo Linker  
+Page 56 (PDF Page 65)  
+
+TLINK.CFG  
+Borland_C++_Version_3.1_Tools_and_Utilities_1992.pdf  
+Chapter 4 TLINK: The Turbo Linker  
+Page 57 (PDF Page 66)  
+
+
 BCC -ll -lm -ls -lv -ml -v -y @MRM.RSP  
 ? MAKEFILE ?
 ? MAKEFILE.MAK ?
