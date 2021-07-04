@@ -18,6 +18,8 @@ set text mode
 
 _f020505_WaitForVsync
 ~= EMM / LIM EMS
+~= Keyboard
+~= Mouse
 ~= CONFIG.MOM
 ~= MAGIC.SET
 ~= SAVE.GAM
@@ -30,8 +32,10 @@ _f020505_WaitForVsync
 ~= Game Menu
 ~= Game Screens
 ~= Main Game Screen
-
-
+~= Graphics
+~= FLIC Lib / Animator
+~= Sound
+~= AIL
 
 ## Segments:  
 Seg000  
