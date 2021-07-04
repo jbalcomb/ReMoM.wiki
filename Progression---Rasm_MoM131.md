@@ -7,6 +7,32 @@ IDA -> INC
 Segments: 61?  
 Procedures: ?  
 
+
+## ? Hot-List / ToDo-Today ?
+_f??????_main
+~= MS-DOS VGA
+set graphics mode
+_f15????
+ST_SetVideoMode_VGA
+set text mode
+
+_f020505_WaitForVsync
+~= EMM / LIM EMS
+~= CONFIG.MOM
+~= MAGIC.SET
+~= SAVE.GAM
+~= LBX
+~= FLIC
+~= FLIC Frame
+~= FLIC Frame RLE
+~= ColorMap / ColorTable / Palette
+~= Font
+~= Game Menu
+~= Game Screens
+~= Main Game Screen
+
+
+
 ## Segments:  
 Seg000  
 ...  
