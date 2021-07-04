@@ -55,6 +55,8 @@ VBVM Win95B21c (UltraEdit)
 HVVM OpenWatcom2  
 J:\STU\WD\IDA55\  
 J:\STU\WD\IDA55\icd\stu_learning.idc  
+J:\STU\WD\IDA55\icd\stu_seg_info.idc  
+J:\STU\WD\IDA55\icd\stu_proc_info.idc  
 J:\STU-DASM\IDA55_MoM131\  
 J:\STU\DBWD\devel\Rasm_MoM\  
 J:\STU-DASM\IDA55_MoM131\ => J:\STU\DBWD\devel\Rasm_MoM\_Dasm_Mom\IDA55_MoM131\  
@@ -62,3 +64,4 @@ J:\STU-DASM\IDA55_MoM131\__MAGIC.asm => J:\STU\DBWD\devel\Rasm_MoM\_Dasm_Mom\IDA
 J:\STU-DASM\IDA55_MoM131\__MAGIC.inc => J:\STU\DBWD\devel\Rasm_MoM\_Dasm_Mom\IDA55_MoM131\__MAGIC.inc  
 E:\000000\Programs\DOSBox-0.74-3\DOSBox.exe -userconf  
 C:\Users\jbalcomb\AppData\Local\DOSBox\dosbox-0.74-3.conf  
+? Notepad++, Visual Studio Code TASM/MASM, OpenWatcom2, UltraEdit32, BCpp3, BCpp5, MASM32, VisualMASM, NASM, CLion, ??? ?  
