@@ -60,3 +60,5 @@ J:\STU\DBWD\devel\Rasm_MoM\
 J:\STU-DASM\IDA55_MoM131\ => J:\STU\DBWD\devel\Rasm_MoM\_Dasm_Mom\IDA55_MoM131\  
 J:\STU-DASM\IDA55_MoM131\__MAGIC.asm => J:\STU\DBWD\devel\Rasm_MoM\_Dasm_Mom\IDA55_MoM131\__MAGIC.asm  
 J:\STU-DASM\IDA55_MoM131\__MAGIC.inc => J:\STU\DBWD\devel\Rasm_MoM\_Dasm_Mom\IDA55_MoM131\__MAGIC.inc  
+E:\000000\Programs\DOSBox-0.74-3\DOSBox.exe -userconf  
+C:\Users\jbalcomb\AppData\Local\DOSBox\dosbox-0.74-3.conf  
