@@ -39,6 +39,8 @@ _f020505_WaitForVsync
 ## Segments:  
 [] seg000  
 [x] seg001  
+- [] seg002  
+- [x] seg003  
 
 ...  
 Seg037  
