@@ -69,7 +69,7 @@ _f020505_WaitForVsync
 - [ ] 13: seg012  
 - [ ] 14: seg013  
 - [ ] 15: seg014  
-- [ ] 16: seg015  
+- [x] 16: seg015  
 - [ ] 17: seg016  
 - [ ] 18: seg017  
 - [ ] 19: seg018  
@@ -445,7 +445,7 @@ _f020505_WaitForVsync
 - [ ]  317: _f141416_sub_184BE  
 - [ ]  318: _f141516_sub_18579  
 - [ ]  319: _f141414_DOS_PrintString  
-- [ ]  320: _f150101_SetVgaMode  
+- [x]  320: _f150101_SetVgaMode  
 - [ ]  321: _f160111_idk_VGA_ScData_s186BC  
 - [ ]  322: sub_187C0  
 - [ ]  323: sub_187FA  
