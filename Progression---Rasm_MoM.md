@@ -126,174 +126,174 @@ _f020505_WaitForVsync
 
 ### MAGIC.EXE Functions
 
-- [ ]    1: STARTX  
-- [ ]    2: __checknull  
-- [ ]    3: __terminate  
-- [ ]    4: SaveVectors  
-- [ ]    5: __restorezero  
-- [ ]    6: StartExit  
-- [ ]    7: idk_CleanUp  
-- [ ]    8: ErrorDisplay  
-- [ ]    9: _abs  
-- [ ]   10: _atexit  
-- [ ]   11: __DOSCMD  
-- [ ]   12: __DOSENV  
-- [ ]   13: __dos_getfileattr  
-- [ ]   14: __dos_setfileattr  
-- [ ]   15: __dos_findfirst  
-- [ ]   16: __dos_findnext  
-- [ ]   17: __dos_getdrive  
-- [ ]   18: __dos_setdrive  
-- [ ]   19: nullsub_1  
-- [ ]   20: __exit_2of2  
-- [ ]   21: _exit  
-- [ ]   22: __exit__1of2  
-- [ ]   23: __cexit  
-- [ ]   24: __c_exit  
-- [ ]   25: LXMUL@  
-- [ ]   26: SCOPY@  
-- [ ]   27: N_LDIV@  
-- [ ]   28: LDIV@  
-- [ ]   29: N_LUDIV@  
-- [ ]   30: N_LMOD@  
-- [ ]   31: F_LMOD@  
-- [ ]   32: N_LXLSH@  
-- [ ]   33: LXLSH@  
-- [ ]   34: N_LXURSH@  
-- [ ]   35: LXURSH@  
-- [ ]   36: N_PADD@  
-- [ ]   37: __IOERROR  
-- [ ]   38: __DOSERROR  
-- [ ]   39: _isalnum  
-- [ ]   40: _isascii  
-- [ ]   41: _isalpha  
-- [ ]   42: _iscntrl  
-- [ ]   43: _isdigit  
-- [ ]   44: _isgraph  
-- [ ]   45: _islower  
-- [ ]   46: _isprint  
-- [ ]   47: _ispunct  
-- [ ]   48: _isspace  
-- [ ]   49: _isupper  
-- [ ]   50: _isxdigit  
-- [ ]   51: _getc  
-- [ ]   52: _getchar  
-- [ ]   53: _putc  
-- [ ]   54: _putchar  
-- [ ]   55: _feof  
-- [ ]   56: _ferror  
-- [ ]   57: _isatty  
-- [ ]   58: __LONGTOA  
-- [ ]   59: __UTOA  
-- [ ]   60: _lseek  
-- [ ]   61: __MKNAME  
-- [ ]   62: __TMPNAM  
-- [ ]   63: N_LXMUL@  
-- [ ]   64: N_PCMP@  
-- [ ]   65: __read  
-- [ ]   66: fncCopyToUpperCase  
-- [ ]   67: DOS_GetCurrDir  
-- [ ]   68: sub_10B5F  
-- [ ]   69: sub_10C20  
-- [ ]   70: __SEARCHPATH  
-- [ ]   71: __searchenv  
-- [ ]   72: __searchstr  
-- [ ]   73: __setupio  
-- [ ]   74: idk_ctype_s10E9D  
-- [ ]   75: _unlink  
-- [ ]   76: _stpcpy  
-- [ ]   77: ___brk  
-- [ ]   78: ___sbrk  
-- [ ]   79: _brk  
-- [ ]   80: _sbrk  
-- [ ]   81: _coreleft  
-- [ ]   82: __exec  
-- [ ]   83: _execl  
-- [ ]   84: LibMalloc_s11343  
-- [ ]   85: sub_113A6  
-- [ ]   86: LibMalloc_s11417  
-- [ ]   87: sub_11440  
-- [ ]   88: _farfree  
-- [ ]   89: LibMalloc_s114A0  
-- [ ]   90: LibMalloc_s11504  
-- [ ]   91: LibMalloc_s1155E  
-- [ ]   92: _farmalloc  
-- [ ]   93: LibMalloc_FarReAlloc_s115FE  
-- [ ]   94: idk_FarFreeOrBrk  
-- [ ]   95: _farrealloc  
-- [ ]   96: idk_InBrkSbrk  
-- [ ]   97: __brk  
-- [ ]   98: __sbrk  
-- [ ]   99: _ioctl  
-- [ ]  100: __LoadProg  
-- [ ]  101: _free  
-- [ ]  102: sub_11973  
-- [ ]  103: sub_119AD  
-- [ ]  104: LibMalloc_s119E6  
-- [ ]  105: sub_11A02  
-- [ ]  106: _malloc  
-- [ ]  107: LibMalloc_s11A85  
-- [ ]  108: LibMalloc_s11AC5  
-- [ ]  109: LibMalloc_s11AEE  
-- [ ]  110: sub_11B07  
-- [ ]  111: sub_11B3C  
-- [ ]  112: _realloc  
-- [ ]  113: sub_11C66  
-- [ ]  114: _setblock  
-- [ ]  115: unknown_libname_2  
-- [ ]  116: __chmod  
-- [ ]  117: _close  
-- [ ]  118: __close  
-- [ ]  119: _fcloseall  
-- [ ]  120: _eof  
-- [ ]  121: _fclose  
-- [ ]  122: _fflush  
-- [ ]  123: _flushall  
-- [ ]  124: hrmCheckAccessMode  
-- [ ]  125: __OPENFP  
-- [ ]  126: __GETFP  
-- [ ]  127: _fopen  
-- [ ]  128: __FGETN_jwb  
-- [ ]  129: _fread  
-- [ ]  130: sub_1228B  
-- [ ]  131: _fseek  
-- [ ]  132: _ftell  
-- [ ]  133: _fwrite  
-- [ ]  134: sub_12463  
-- [ ]  135: sub_1248C  
-- [ ]  136: __fgetc  
-- [ ]  137: _fgetc  
-- [ ]  138: _fgetchar  
-- [ ]  139: _getenv  
-- [ ]  140: _itoa  
-- [ ]  141: _ultoa  
-- [ ]  142: _ltoa  
-- [ ]  143: _memcpy  
-- [ ]  144: DOS_CreateFileWithHandle  
-- [ ]  145: DOS_WriteToFileWithHandle  
-- [ ]  146: _open  
-- [ ]  147: __open  
-- [ ]  148: __fputc  
-- [ ]  149: _fputc  
-- [ ]  150: _fputchar  
-- [ ]  151: __FPUTN  
-- [ ]  152: ___read  
-- [ ]  153: _setvbuf  
-- [ ]  154: sub_12D17  
-- [ ]  155: sub_12D56  
-- [ ]  156: __fnsplit  
-- [ ]  157: __splitpath  
-- [ ]  158: _strcat  
-- [ ]  159: _strcpy  
-- [ ]  160: _stricmp  
-- [ ]  161: _strlen  
-- [ ]  162: _strncpy  
-- [ ]  163: _strupr  
-- [ ]  164: ___write  
-- [ ]  165: __write  
-- [ ]  166: __xfclose  
-- [ ]  167: __xfflush  
-- [ ]  168: nullsub_2  
+- [x]    1: STARTX  
+- [x]    2: __checknull  
+- [x]    3: __terminate  
+- [x]    4: SaveVectors  
+- [x]    5: __restorezero  
+- [x]    6: StartExit  
+- [x]    7: idk_CleanUp  
+- [x]    8: ErrorDisplay  
+- [x]    9: _abs  
+- [x]   10: _atexit  
+- [x]   11: __DOSCMD  
+- [x]   12: __DOSENV  
+- [x]   13: __dos_getfileattr  
+- [x]   14: __dos_setfileattr  
+- [x]   15: __dos_findfirst  
+- [x]   16: __dos_findnext  
+- [x]   17: __dos_getdrive  
+- [x]   18: __dos_setdrive  
+- [x]   19: nullsub_1  
+- [x]   20: __exit_2of2  
+- [x]   21: _exit  
+- [x]   22: __exit__1of2  
+- [x]   23: __cexit  
+- [x]   24: __c_exit  
+- [x]   25: LXMUL@  
+- [x]   26: SCOPY@  
+- [x]   27: N_LDIV@  
+- [x]   28: LDIV@  
+- [x]   29: N_LUDIV@  
+- [x]   30: N_LMOD@  
+- [x]   31: F_LMOD@  
+- [x]   32: N_LXLSH@  
+- [x]   33: LXLSH@  
+- [x]   34: N_LXURSH@  
+- [x]   35: LXURSH@  
+- [x]   36: N_PADD@  
+- [x]   37: __IOERROR  
+- [x]   38: __DOSERROR  
+- [x]   39: _isalnum  
+- [x]   40: _isascii  
+- [x]   41: _isalpha  
+- [x]   42: _iscntrl  
+- [x]   43: _isdigit  
+- [x]   44: _isgraph  
+- [x]   45: _islower  
+- [x]   46: _isprint  
+- [x]   47: _ispunct  
+- [x]   48: _isspace  
+- [x]   49: _isupper  
+- [x]   50: _isxdigit  
+- [x]   51: _getc  
+- [x]   52: _getchar  
+- [x]   53: _putc  
+- [x]   54: _putchar  
+- [x]   55: _feof  
+- [x]   56: _ferror  
+- [x]   57: _isatty  
+- [x]   58: __LONGTOA  
+- [x]   59: __UTOA  
+- [x]   60: _lseek  
+- [x]   61: __MKNAME  
+- [x]   62: __TMPNAM  
+- [x]   63: N_LXMUL@  
+- [x]   64: N_PCMP@  
+- [x]   65: __read  
+- [x]   66: fncCopyToUpperCase  
+- [x]   67: DOS_GetCurrDir  
+- [x]   68: sub_10B5F  
+- [x]   69: sub_10C20  
+- [x]   70: __SEARCHPATH  
+- [x]   71: __searchenv  
+- [x]   72: __searchstr  
+- [x]   73: __setupio  
+- [x]   74: idk_ctype_s10E9D  
+- [x]   75: _unlink  
+- [x]   76: _stpcpy  
+- [x]   77: ___brk  
+- [x]   78: ___sbrk  
+- [x]   79: _brk  
+- [x]   80: _sbrk  
+- [x]   81: _coreleft  
+- [x]   82: __exec  
+- [x]   83: _execl  
+- [x]   84: LibMalloc_s11343  
+- [x]   85: sub_113A6  
+- [x]   86: LibMalloc_s11417  
+- [x]   87: sub_11440  
+- [x]   88: _farfree  
+- [x]   89: LibMalloc_s114A0  
+- [x]   90: LibMalloc_s11504  
+- [x]   91: LibMalloc_s1155E  
+- [x]   92: _farmalloc  
+- [x]   93: LibMalloc_FarReAlloc_s115FE  
+- [x]   94: idk_FarFreeOrBrk  
+- [x]   95: _farrealloc  
+- [x]   96: idk_InBrkSbrk  
+- [x]   97: __brk  
+- [x]   98: __sbrk  
+- [x]   99: _ioctl  
+- [x]  100: __LoadProg  
+- [x]  101: _free  
+- [x]  102: sub_11973  
+- [x]  103: sub_119AD  
+- [x]  104: LibMalloc_s119E6  
+- [x]  105: sub_11A02  
+- [x]  106: _malloc  
+- [x]  107: LibMalloc_s11A85  
+- [x]  108: LibMalloc_s11AC5  
+- [x]  109: LibMalloc_s11AEE  
+- [x]  110: sub_11B07  
+- [x]  111: sub_11B3C  
+- [x]  112: _realloc  
+- [x]  113: sub_11C66  
+- [x]  114: _setblock  
+- [x]  115: unknown_libname_2  
+- [x]  116: __chmod  
+- [x]  117: _close  
+- [x]  118: __close  
+- [x]  119: _fcloseall  
+- [x]  120: _eof  
+- [x]  121: _fclose  
+- [x]  122: _fflush  
+- [x]  123: _flushall  
+- [x]  124: hrmCheckAccessMode  
+- [x]  125: __OPENFP  
+- [x]  126: __GETFP  
+- [x]  127: _fopen  
+- [x]  128: __FGETN_jwb  
+- [x]  129: _fread  
+- [x]  130: sub_1228B  
+- [x]  131: _fseek  
+- [x]  132: _ftell  
+- [x]  133: _fwrite  
+- [x]  134: sub_12463  
+- [x]  135: sub_1248C  
+- [x]  136: __fgetc  
+- [x]  137: _fgetc  
+- [x]  138: _fgetchar  
+- [x]  139: _getenv  
+- [x]  140: _itoa  
+- [x]  141: _ultoa  
+- [x]  142: _ltoa  
+- [x]  143: _memcpy  
+- [x]  144: DOS_CreateFileWithHandle  
+- [x]  145: DOS_WriteToFileWithHandle  
+- [x]  146: _open  
+- [x]  147: __open  
+- [x]  148: __fputc  
+- [x]  149: _fputc  
+- [x]  150: _fputchar  
+- [x]  151: __FPUTN  
+- [x]  152: ___read  
+- [x]  153: _setvbuf  
+- [x]  154: sub_12D17  
+- [x]  155: sub_12D56  
+- [x]  156: __fnsplit  
+- [x]  157: __splitpath  
+- [x]  158: _strcat  
+- [x]  159: _strcpy  
+- [x]  160: _stricmp  
+- [x]  161: _strlen  
+- [x]  162: _strncpy  
+- [x]  163: _strupr  
+- [x]  164: ___write  
+- [x]  165: __write  
+- [x]  166: __xfclose  
+- [x]  167: __xfflush  
+- [x]  168: nullsub_2  
 - [ ]  169: _f010109_main  
 - [ ]  170: @filebuf@terminate$qv  
 - [ ]  171: _f010309_RUN  
