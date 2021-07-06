@@ -41,6 +41,8 @@ _f020505_WaitForVsync
 [x] seg001  
 - [] seg002  
 - [x] seg003  
+- [ ] seg004  
+- [x] seg005  
 
 ...  
 Seg037  
