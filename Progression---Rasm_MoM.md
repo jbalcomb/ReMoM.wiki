@@ -51,8 +51,8 @@ _f020505_WaitForVsync
 
 
 ### MAGIC Segments:  
-- [ ]  1: seg000  
-- [ ]  2: seg001  
+- [x]  1: seg000 (BCpp30)  
+- [ ]  2: seg001 (main)  
 - [ ]  3: seg002  
 - [ ]  4: seg003  
 - [ ]  5: seg004  
