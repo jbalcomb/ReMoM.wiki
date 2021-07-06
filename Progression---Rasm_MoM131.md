@@ -8,34 +8,33 @@ Segments: 61?
 Procedures: ?  
 
 
-## ? Hot-List / ToDo-Today ?
-_f??????_main
-~= MS-DOS VGA
-set graphics mode
-_f15????
-ST_SetVideoMode_VGA
-set text mode
-
-_f020505_WaitForVsync
-~= EMM / LIM EMS
-~= Keyboard
-~= Mouse
-~= CONFIG.MOM
-~= MAGIC.SET
-~= SAVE.GAM
-~= LBX
-~= FLIC
-~= FLIC Frame
-~= FLIC Frame RLE
-~= ColorMap / ColorTable / Palette
-~= Font
-~= Game Menu
-~= Game Screens
-~= Main Game Screen
-~= Graphics
-~= FLIC Lib / Animator
-~= Sound
-~= AIL
+## ? Hot-List / ToDo-Today ?  
+_f??????_main  
+~= MS-DOS VGA (~= int 10h ; DOS API - Video BIOS Services)  
+set graphics mode  
+_f15????  
+ST_SetVideoMode_VGA  
+set text mode  
+_f020505_WaitForVsync  
+~= EMM / LIM EMS  
+~= Keyboard  
+~= Mouse  
+~= CONFIG.MOM  
+~= MAGIC.SET  
+~= SAVE.GAM  
+~= LBX  
+~= FLIC  
+~= FLIC Frame  
+~= FLIC Frame RLE  
+~= ColorMap / ColorTable / Palette  
+~= Font / Palette (~=xref strFONTS_LBX)  
+~= Game Menu  
+~= Game Screens  
+~= Main Game Screen  
+~= Graphics  
+~= FLIC Lib / Animator  
+~= Sound  
+~= AIL  
 
 ## Segments:  
 Seg000  
