@@ -37,7 +37,9 @@ _f020505_WaitForVsync
 ~= AIL  
 
 ## Segments:  
-Seg000  
+[] seg000  
+[x] seg001  
+
 ...  
 Seg037  
 Stub048  
