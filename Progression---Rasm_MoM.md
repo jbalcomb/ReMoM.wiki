@@ -13,7 +13,7 @@ IDA -> LST
 ## MAGIC.EXE
 
 Segment Count:    69  
-Function Count: 1158  
+Function Count: 1159  
 
 
 ## WIZARDS.EXE
@@ -314,7 +314,8 @@ _f020505_WaitForVsync
 - [ ]  186: _f030406_DOS_GetDtaFindFirst  
 - [ ]  187: _f030506_DOS_SelectDisk  
 - [ ]  188: _f030606_DOS_GetDir_Adrive  
-- [x]  189: _f040101_DosFindFile  
+- [x]  189: _f040102_DOS_FindFile  
+- [x]  : _f040102_DOS_GetDiskSpace  
 - [ ]  190: _f050107_EXIT_MemDiag  
 - [ ]  191: _f050207_EXIT_CleanUp_PrintDosString  
 - [ ]  192: _f050307_EXIT_Cleanup_PrintNumber  
