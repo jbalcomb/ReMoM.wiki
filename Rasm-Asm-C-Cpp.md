@@ -76,3 +76,14 @@ Here are the operators that can be used in expressions:
     OR, XOR
     LARGE, SHORT, SMALL, .TYPE
 ```
+```pre
+@data is the .DATA 'DATA' SEGMENT
+...which is the *default*, by way of 'Simple ? Directives'
+All other data segments must use the 'Standard ? Directives'
+NOTE: As yet, I do not know how to manually create the .DATA segment.
+```
+```pre
+Segment Override Prefix  (TA2UG, Ch9)
+`MOV AL,[BX]` is implictly `MOV AL,DS:[BX]`
+When using ES, the segment override prefix is required.
+```
