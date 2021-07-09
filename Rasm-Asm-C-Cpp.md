@@ -20,7 +20,7 @@ MODEL LARGE ; TASM
 ---
 
 ```pre
-Borland Turbo Assembler Verion 2.0 User's Guide (1990)
+Borland Turbo Assembler Version 2.0 User's Guide (1990)
 Chapter 5 The elements of an  assembler program
 The format of a line
 Page 81 (PDF Page 95)
@@ -36,4 +36,13 @@ where
     constants, memory references, register references, and text strings,
     as required by the particular instruction or directive;
   <;comment> is an optional comment.
+```
+```pre
+Borland Turbo Assembler Version 2.0 User's Guide (1990)
+Chapter 5 The elements of an  assembler program
+The format of a line
+Page 82 (PDF Page 96)
+
+Labels can consist of the following characters:
+    A-Z    a-z    _    @    $    ?   0-9
 ```
