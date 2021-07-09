@@ -45,4 +45,8 @@ Page 82 (PDF Page 96)
 
 Labels can consist of the following characters:
     A-Z    a-z    _    @    $    ?   0-9
+
+A period (.) is also allowed in MASM mode (discussed in Chapter 11), as the first character only.
+The digits 0-9 cannot be used as the first character of a label.
+A single $ or ? has a special meaning, so neither can be used as a user symbol name.
 ```
