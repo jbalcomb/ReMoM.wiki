@@ -49,4 +49,10 @@ Labels can consist of the following characters:
 A period (.) is also allowed in MASM mode, as the first character only.
 The digits 0-9 cannot be used as the first character of a label.
 A single $ or ? has a special meaning, so neither can be used as a user symbol name.
+
+...
+
+Both labels that appear on lines without directives or instruction mnemonics
+ and labels that appear on lines with instructions
+ must end with a colon.
 ```
