@@ -17,3 +17,23 @@ P386N ; TASM
 MODEL LARGE ; TASM
 .MODEL LARGE ; MASM
 
+---
+
+```pre
+Borland Turbo Assembler Verion 2.0 User's Guide (1990)
+Chapter 5 The elements of an  assembler program
+The format of a line
+Page 81 (PDF Page 95)
+
+Assembly language source code lines follow this format:
+
+    <label> <instruction/directive> <operands> <;comment>
+
+where
+  <label> is an optional symbolic name;
+  <instruction/directive> is either the mnemonic for an instruction or a directive;
+  <operands> contains a combination of zero, one, or two (or sometimes more)
+    constants, memory references, register references, and text strings,
+    as required by the particular instruction or directive;
+  <;comment> is an optional comment.
+```
