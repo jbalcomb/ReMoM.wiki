@@ -87,3 +87,6 @@ Segment Override Prefix  (TA2UG, Ch9)
 `MOV AL,[BX]` is implictly `MOV AL,DS:[BX]`
 When using ES, the segment override prefix is required.
 ```
+```pre
+ALWAYS use DOSSEG (on the first line, in all programs)
+```
