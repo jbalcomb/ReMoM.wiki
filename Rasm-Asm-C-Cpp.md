@@ -56,3 +56,23 @@ Both labels that appear on lines without directives or instruction mnemonics
  and labels that appear on lines with instructions
  must end with a colon.
 ```
+```pre
+Borland Turbo Assembler Version 2.0 User's Guide (1990)
+Chapter 5 The elements of an  assembler program
+Expressions
+Page 92 (PDF Page 106)
+Here are the operators that can be used in expressions:
+    <>, (), [], LENGTH, MASK, SIZE, WIDTH
+    .(structure member selector)
+    HIGH, LOW
+    +, - (unary)
+    : (segment override)
+    OFFSET, PTR, SEG, THIS, TYPE
+    *, /, MOD, SHL, SHR
+    +, - (binary)
+    EQ, GE, GT, LE, LT, NE
+    NOT
+    AND
+    OR, XOR
+    LARGE, SHORT, SMALL, .TYPE
+```
