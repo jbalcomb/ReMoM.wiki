@@ -90,3 +90,11 @@ When using ES, the segment override prefix is required.
 ```pre
 ALWAYS use DOSSEG (on the first line, in all programs)
 ```
+```pre
+ An ASSUME CS: directive is required
+ in every program that uses the standard segment directives,
+ since Turbo Assembler needs to know about the code segment in order to set up an executable program.
+ASSUME DS: and ASSUME ES: are usually used as well
+ so that Turbo Assembler knows what memory locations you can address at any given time.
+NOTE: "...is required..." Required *where*?!? ... Looks like in `SEGMENT 'CODE'`, unless (and/or?) it is in `DGROUP GROUP`
+```
