@@ -96,5 +96,7 @@ ALWAYS use DOSSEG (on the first line, in all programs)
  since Turbo Assembler needs to know about the code segment in order to set up an executable program.
 ASSUME DS: and ASSUME ES: are usually used as well
  so that Turbo Assembler knows what memory locations you can address at any given time.
-NOTE: "...is required..." Required *where*?!? ... Looks like in `SEGMENT 'CODE'`, unless (and/or?) it is in `DGROUP GROUP`
+NOTE:
+     "...is required..." Required *where*?!?
+     Looks like in `SEGMENT 'CODE'`, unless (and/or?) it is in `DGROUP GROUP`
 ```
