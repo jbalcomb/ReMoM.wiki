@@ -84,7 +84,7 @@ NOTE: As yet, I do not know how to manually create the .DATA segment.
 ```
 ```pre
 Segment Override Prefix  (TA2UG, Ch9)
-`MOV AL,[BX]` is implictly `MOV AL,DS:[BX]`
+`MOV AL,[BX]` is implicitly `MOV AL,DS:[BX]`
 When using ES, the segment override prefix is required.
 NOTE:
      The ASSUME directive can result in Turbo Assembler inserting a segment override prefix,
@@ -112,10 +112,10 @@ OR lets you force a specific bit(s) to 1.
   By the way, XOR is a handy way to zero a register.
 
 NOT simply flips each bit in the operand to the opposite state,
-  just as if an XOR with a source operand of OFFh had been executed.
+  just as if an XOR with a source operand of 0FFh had been executed.
 ```
 ```pre
-PROC and RET implicitly include NEAR or FAR, depending on the definition.
+PROC and RET implicitly include NEAR or FAR, depending on the memory model selected with the .MODEL directive.
 PROC NEAR and RETN explicitly define that IP is pushed on to the Stack, for a CALL or Jump
 PROC FAR and RETF explicitly define that CS and IP are pushed on to the Stack, for a CALL or Jump.
 Therefore, the *best* default is to ALWAYS specify PROC FAR and RETF.
