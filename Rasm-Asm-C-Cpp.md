@@ -86,6 +86,9 @@ NOTE: As yet, I do not know how to manually create the .DATA segment.
 Segment Override Prefix  (TA2UG, Ch9)
 `MOV AL,[BX]` is implictly `MOV AL,DS:[BX]`
 When using ES, the segment override prefix is required.
+NOTE:
+     The ASSUME directive can result in Turbo Assembler inserting a segment override prefix,
+       by automatically determining that a named memory reference is not accessible relative to DS.
 ```
 ```pre
 ALWAYS use DOSSEG (on the first line, in all programs)
