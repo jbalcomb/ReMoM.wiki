@@ -103,3 +103,14 @@ NOTE:
      "...is required..." Required *where*?!?
      Looks like in `SEGMENT 'CODE'`, unless (and/or?) it is in `DGROUP GROUP`
 ```
+```pre
+AND lets you isolate a specific bit, or force specific bits to 0.
+
+OR lets you force a specific bit(s) to 1.
+
+[XOR] lets you flip the value of selected bits within a byte.
+  By the way, XOR is a handy way to zero a register.
+
+NOT simply flips each bit in the operand to the opposite state,
+  just as if an XOR with a source operand of OFFh had been executed.
+```
