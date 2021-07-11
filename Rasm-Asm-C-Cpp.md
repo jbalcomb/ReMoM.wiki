@@ -120,3 +120,11 @@ PROC NEAR and RETN explicitly define that IP is pushed on to the Stack, for a CA
 PROC FAR and RETF explicitly define that CS and IP are pushed on to the Stack, for a CALL or Jump.
 Therefore, the *best* default is to ALWAYS specify PROC FAR and RETF.
 ```
+```pre
+SearchTerm: STRUC, struct, structure, structures
+all the following lines do exactly the same thing:
+    mov ax, [bx.AGE]               : <- IDA55's style
+    mov ax, [bx].AGE
+    mov ax, [bx+AGE]
+    mov ax, [bx]+AGE
+```
