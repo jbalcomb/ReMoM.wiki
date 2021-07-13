@@ -3,7 +3,6 @@
 
 NOTE: putting "USE_TABULATION = NO" in idauser.cfg does not appear to work  
 
-NOTE: The 'ida.cfg' makes reference to settings in the registry, but, as, yet, I have found nothing in the registry for IDA.  
 
 
 Settings to make output ASM easier to reformat for reassembly  
