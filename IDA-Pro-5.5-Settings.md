@@ -1,6 +1,9 @@
 # IDA Pro 5.5 Settings
 
 
+NOTE: putting "USE_TABULATION = NO" in idauser.cfg does not appear to work  
+
+
 Settings to make output ASM easier to reformat for reassembly  
 Short-list of those that are different from working on the disassembly in IDA   
 
