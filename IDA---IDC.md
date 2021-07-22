@@ -19,3 +19,5 @@ stu_function_rename.idc
  - rename functions: initial underscore, for TASM C Extern; fSSNNMM for Rasm tracking  
  - skip: seg000
 
+stu_produce.idc
+ - exports all files: ASM, INC, LST, MAP, Database IDC, TypeInfo IDC  
