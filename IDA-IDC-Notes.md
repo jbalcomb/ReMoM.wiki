@@ -1,28 +1,31 @@
 # IDA - IDC - Notes
 
+---
 
-MinEA()
-MaxEA()
-BeginEA()
-FirstSeg()
+Message()  
 
-NextSeg()
-NextFunction()
+MinEA()  
+MaxEA()  
+BeginEA()  
+FirstSeg()  
 
-SegName()
-GetSegmentAttr()
+NextSeg()  
+NextFunction()  
 
-GetFunctionName()
-GetFunctionAttr()
+SegName()  
+GetSegmentAttr()  
 
-Message()
+GetFunctionName()  
+GetFunctionAttr()  
 
-GetIdbPath()
-fopen()
-ftell()
-fclose()
+MakeNameEx()  
 
+GetIdbPath()  
+fopen()  
+ftell()  
+fclose()  
 
+---
 
 ## Loops:  
 ### FOR EACH:
@@ -30,6 +33,9 @@ fclose()
 #### Function
 
 ## Rename:
+
+MakeNameEx()  
+success MakeNameEx(long ea, string name, long flags);  // returns: 1-ok, 0-failure  
 
 
 ## Configuration:
