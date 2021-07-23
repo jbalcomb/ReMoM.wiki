@@ -7,8 +7,13 @@ Message()
 MinEA()  
 MaxEA()  
 BeginEA()  
-FirstSeg()  
 
+NextAddr()
+long NextAddr(long ea); // returns next defined address
+NextHead()
+long NextHead (long ea, long maxea); // returns next defined item address
+
+FirstSeg()  
 NextSeg()  
 NextFunction()  
 
