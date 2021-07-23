@@ -12,6 +12,7 @@ MaxEA()
 #define INF_MAX_EA      47              // int32;   The highest address used in the program - 1  
 BeginEA()  
 #define BeginEA()               GetLongPrm(INF_BEGIN_EA)  
+#define INF_BEGIN_EA    39              // int32;   Linear address of program entry point  
 
 NextAddr()
 long NextAddr(long ea); // returns next defined address
