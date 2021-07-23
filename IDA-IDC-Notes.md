@@ -18,7 +18,12 @@ GetSegmentAttr()
 GetFunctionName()  
 GetFunctionAttr()  
 
+NameEx()  
+    string NameEx(long from, long ea);  // get visible name of the byte  
+GetTrueNameEx()  
+    string GetTrueNameEx(long from, long ea);  // get true name of the byte  
 MakeNameEx()  
+    success MakeNameEx(long ea, string name, long flags);  // returns: 1-ok, 0-failure  
 
 GetIdbPath()  
 fopen()  
