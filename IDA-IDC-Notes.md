@@ -6,8 +6,10 @@ Message()
 
 MinEA()  
 #define MinEA()                 GetLongPrm(INF_MIN_EA)  
+#define INF_MIN_EA      43              // int32;   The lowest address used in the program  
 MaxEA()  
 #define MaxEA()                 GetLongPrm(INF_MAX_EA)  
+#define INF_MAX_EA      47              // int32;   The highest address used in the program - 1  
 BeginEA()  
 #define BeginEA()               GetLongPrm(INF_BEGIN_EA)  
 
