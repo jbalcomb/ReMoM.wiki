@@ -5,8 +5,11 @@
 Message()  
 
 MinEA()  
+#define MinEA()                 GetLongPrm(INF_MIN_EA)  
 MaxEA()  
+#define MaxEA()                 GetLongPrm(INF_MAX_EA)  
 BeginEA()  
+#define BeginEA()               GetLongPrm(INF_BEGIN_EA)  
 
 NextAddr()
 long NextAddr(long ea); // returns next defined address
