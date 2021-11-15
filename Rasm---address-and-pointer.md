@@ -15,6 +15,25 @@ BCpp30: unsigned _Cdecl _dos_allocmem( unsigned __size, unsigned _FAR *__segp );
 MSC600 has "_segment", BCpp30 has "_seg". Not yet sure if they are equal/equivalent.  
 MSC600 also has "_based" and "based heap functions". Not yet sure where these fit in or why BCpp30 has no such thing.  
 
+..."segment address" ~= "DOS memory segment" ~= unsigned int ~= 16-bit ~= "segment pointer ~= (void _seg *) / (void _segment *) ~= FP_SEG()  
+
+```c
+typedef void _seg * memptr;
+void MM_GetPtr (memptr *baseptr,unsigned long size);
+```
+```c
+/* MSC600 - DOS.H */
+/* macros to break C "far" pointers into their segment and offset components
+ */
+#define FP_SEG(fp) (*((unsigned _far *)&(fp)+1))
+#define FP_OFF(fp) (*((unsigned _far *)&(fp)))
+/* MSC600 - MALLOC.H */
+/* constants for based heap routines */
+#define _NULLSEG	((_segment)0)
+#define _NULLOFF	((void _based(void) *)0xffff)
+
+```
+
 C /needs/ to know to use the /memory address/ as a pointer and what /type/ is being pointed to  
 MSC600: void _far * _FAR_ _cdecl  _fmalloc( size_t );  
 BCpp30: void  far *       _Cdecl farmalloc( unsigned long __nbytes );  
