@@ -2,7 +2,7 @@ Welcome to the STU-MoM_Rasm wiki!
 
 Master of Magic, v1.31 - Reassembly of MAGIC.EXE - (STU - Simtex Universe)  
 
-Borland C++ v.30  
+Borland C++ v3.0  
 Intel 386 Real-Mode  
 x86 Assembly, 16-bit  
 Large Memory Model
