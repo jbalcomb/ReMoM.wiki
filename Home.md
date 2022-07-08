@@ -33,10 +33,10 @@ NOT 'combine strings'?
 ***
 
 # Glossary of Terms:  
-bit: binary digit
-byte: 8 bits (~Intel & ~IBM)
-blit: Block Image Transfer
-pel: Picture Element (~IBM)
-pixel: Picture Element
+bit: binary digit  
+byte: 8 bits (~Intel & ~IBM)  
+blit: Block Image Transfer  
+pel: Picture Element (~IBM)  
+pixel: Picture Element  
 
 ***
