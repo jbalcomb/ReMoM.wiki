@@ -28,3 +28,15 @@ NOT 'combine strings'?
 * Segmented-Memory to Flat-Memory  
 * Memory Management: XMS/EMS to ?Virtual Memory?  
 * Audio Interface Library: WTD?  
+
+
+***
+
+# Glossary of Terms:  
+bit: binary digit
+byte: 8 bits (~Intel & ~IBM)
+blit: Block Image Transfer
+pel: Picture Element (~IBM)
+pixel: Picture Element
+
+***
