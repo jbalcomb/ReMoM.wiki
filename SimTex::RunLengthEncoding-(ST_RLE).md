@@ -6,7 +6,7 @@ Four Functions - w/wo EMM, w/wo Alternate Colors
 Similar to (based on?), but different from RLE used by FLI Lib / Autodesk Animator  
 
 ***
-~= FLI Column Encoding *Type*: {0xFF,0x80,0x00} {skip,decode,copy}
+~= FLI Column/Line(!ScanLine) Encoding *Type*: {0xFF,0x80,0x00} {skip,decode,copy}
 ***
 
 LODSB  
