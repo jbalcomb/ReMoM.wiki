@@ -51,8 +51,8 @@ pixel: Picture Element
 RSP: Render-ScreenPage  
 SP0: ScreenPage 0 (@0xA000)  
 SP1: ScreenPage 1 (@0xA400)  
-SP2: ScreenPage 2  
-SP3: ScreenPage 3  
+SP2: ScreenPage 2 (@0xA800)  
+SP3: ScreenPage 3 (@0xAC00)  
 ST: SimTex (~ Simulation Texas)  
 STU: SimTexUniverse  (my name-space for everything around this project that is not the game/code itself)  
 STGE: SimTex Game Engine  
