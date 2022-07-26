@@ -1,4 +1,4 @@
-Simtex Run-Length Encoding (ST_RLE)  
+SimTex - Run-Length Encoding (ST_RLE)  
 FLIC, FLI, FLC, FLIClib, Animator, Animator Pro  
 Column-Wise  
 Read from SRAM or EMM, Write to VRAM  
