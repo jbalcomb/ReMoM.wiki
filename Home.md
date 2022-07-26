@@ -37,11 +37,14 @@ bit: binary digit
 byte: 8 bits (~Intel & ~IBM)  
 blit: Block Image Transfer  
 CR: Cursor  
-CRH: Cursor - High-Level (~C/C++)
-CRL: Cursor - Low-Level (~Assembly/C In-Line Assembly/C)
+CRH: Cursor - High-Level (~C/C++)  
+CRL: Cursor - Low-Level (~Assembly/C In-Line Assembly/C)  
 KD: Keyboard (device)  
 MD: Mouse (device)  
+MGC: MAGIC.EXE  
+MoM: Master of Magic (~v1.31)  
 pel: Picture Element (~IBM)  
 pixel: Picture Element  
+WZD: WIZARDS.EXE  
 
 ***
