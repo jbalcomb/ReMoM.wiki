@@ -36,9 +36,9 @@ NOT 'combine strings'?
 bit: binary digit  
 byte: 8 bits (~Intel & ~IBM)  
 blit: Block Image Transfer  
-CR: Cursor
-KD: Keyboard (device)
-MD: Mouse (device)
+CR: Cursor  
+KD: Keyboard (device)  
+MD: Mouse (device)  
 pel: Picture Element (~IBM)  
 pixel: Picture Element  
 
