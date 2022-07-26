@@ -39,12 +39,16 @@ blit: Block Image Transfer
 CR: Cursor  
 CRH: Cursor - High-Level (~ C/C++)  
 CRL: Cursor - Low-Level (~ Assembly/C In-Line Assembly/C)  
+DSP: Draw-ScreenPage  
+idx: Index  
 KD: Keyboard (device)  
 MD: Mouse (device)  
 MGC: MAGIC.EXE  
 MoM: Master of Magic (~ v1.31)  
+nbr: Number  
 pel: Picture Element (~ IBM)  
 pixel: Picture Element  
+RSP: Render-ScreenPage  
 ST: SimTex (~ Simulation Texas)  
 STU: SimTexUniverse  (my name-space for everything around this project that is not the game/code itself)  
 STGE: SimTex Game Engine  
