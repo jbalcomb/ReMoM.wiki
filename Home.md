@@ -40,7 +40,9 @@ CR: Cursor
 CRH: Cursor - High-Level (~ C/C++)  
 CRL: Cursor - Low-Level (~ Assembly/C In-Line Assembly/C)  
 DSP: Draw-ScreenPage  
+HLP: Help  
 idx: Index  
+IN: Input  
 KD: Keyboard (device)  
 MD: Mouse (device)  
 MGC: MAGIC.EXE  
