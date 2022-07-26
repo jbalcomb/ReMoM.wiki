@@ -2,9 +2,11 @@ Simtex Run-Length Encoding (ST_RLE)
 FLIC, FLI, FLC, FLIClib, Animator, Animator Pro  
 Column-Wise  
 Read from SRAM or EMM, Write to VRAM  
-Four Functions  
-Similar to (based on?), but different from RLE used by FLIClib/Animator  
+Four Functions - w/wo EMM, w/wo Alternate Colors  
+Similar to (based on?), but different from RLE used by FLI lib / Autodesk Animator  
 
+***
+~= FLI Column Encoding *Type*: {0xFF,0x80,0x00} {skip,decode,copy}
 ***
 
 LODSB  
