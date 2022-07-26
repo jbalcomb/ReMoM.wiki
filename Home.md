@@ -37,6 +37,8 @@ bit: binary digit
 byte: 8 bits (~Intel & ~IBM)  
 blit: Block Image Transfer  
 CR: Cursor  
+CRH: Cursor - High-Level (~C/C++)
+CRL: Cursor - Low-Level (~Assembly/C In-Line Assembly/C)
 KD: Keyboard (device)  
 MD: Mouse (device)  
 pel: Picture Element (~IBM)  
