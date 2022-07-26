@@ -45,6 +45,9 @@ MGC: MAGIC.EXE
 MoM: Master of Magic (~v1.31)  
 pel: Picture Element (~IBM)  
 pixel: Picture Element  
+ST: SimTex (~ Simulation Texas)  
+STU: SimTexUniverse  (my name-space for everything around this project that is not the game/code itself)  
+STGE: SimTex Game Engine  
 WZD: WIZARDS.EXE  
 
 ***
