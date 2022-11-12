@@ -47,6 +47,7 @@ KD: Keyboard (device)
 MD: Mouse (device)  
 MGC: MAGIC.EXE  
 MoM: Master of Magic (~ v1.31)  
+MoX: "Master of X"? "X" as in "Orion" and "Magic" - SimTex's name for the common code-base, as of MoO2  
 nbr: Number  
 pel: Picture Element (~ IBM)  
 pixel: Picture Element  
