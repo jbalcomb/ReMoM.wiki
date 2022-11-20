@@ -1,6 +1,8 @@
 # CONFIG.MOM
 
 created by INSTALL.EXE  
+file is 20 bytes, but only 18 are read in the MoM code  
+mouse & keyboard config options is ignored - hard-coded in the MoM code  
 
 ```c
 struct CONFIG_DATA //; (sizeof=0x12, standard type)
