@@ -1,7 +1,51 @@
-Welcome to the SimTex Universe wiki!  
+SimTex Universe  
+Master of Magic (v1.31) Galaxy
 
-Master of Magic  
-v1.31  
+
+# Index
+
+- [General](#general)
+  - [General Documentation](#general-documentation)
+- [Features](#features)
+  - [Input](#input)
+  - [Graphics](#graphics)
+  - [Fonts](fonts)
+- [Calculations](#calculations)
+  - [Resource](#calculations-resources)
+- [Miscellaneous](#miscellaneous)
+
+----
+
+# General
+
+### General documentation
+
+- [[FAQ (Frequently Asked Questions)|https://github.com/jbalcomb/ReMoM/blob/main/docs/FAQ.md]] (docs/FAQ.md)
+
+##### [Return to Index](#index)
+
+# Features
+
+### Input
+
+### Graphics
+
+### Fonts
+
+##### [Return to Index](#index)
+
+# Calculations
+
+### Calculations Resources
+ - [[Resource Calculations|MoM-Calculations-Resources]]
+##### [Return to Index](#index)
+
+# Miscellaneous
+
+##### [Return to Index](#index)
+
+
+
 (STU - Simtex Universe)  
 
 
