@@ -20,13 +20,17 @@ Master of Magic (v1.31) Galaxy
 
 ### General documentation
 
-- [[FAQ (Frequently Asked Questions)|https://github.com/jbalcomb/ReMoM/blob/main/docs/FAQ.md]] (docs/FAQ.md)
+- [[FAQ (Frequently Asked Questions)|https://github.com/jbalcomb/ReMoM/blob/main/doc/FAQ.md]] (doc/FAQ.md)
 
 ##### [Return to Index](#index)
 
 # Features
 
 ### Input
+
+- [[Keyboard|MoX-Input-Keyboard]]
+- [[Mouse|MoX-Input-Mouse]]
+- [[Fields|MoX-Input-Fields]]
 
 ### Graphics
 
@@ -36,8 +40,11 @@ Master of Magic (v1.31) Galaxy
 
 # Calculations
 
-### Calculations Resources
- - [[Resource Calculations|MoM-Calculations-Resources]]
+### Resource Calculations (Food, Gold, Production, Mana, Research)
+
+- [[Resource Calculations|MoM-Calculations-Resources]]
+  - [[Food Calculations|MoM-Calculations-Resources-Food]]
+
 ##### [Return to Index](#index)
 
 # Miscellaneous

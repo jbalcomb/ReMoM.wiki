@@ -2,8 +2,10 @@
 
 
 ## Food Per Farmer
-CTY_Recalculate()
-    |-> CTY_GetFood()
-        |-> CTY_GetTileFood()
-            |-> Get_Useable_City_Area()
-            |-> j_TILE_GetFood()
+```
+City_Food_Production()
+    if Halfling or Animist's Guild
+        food_units = farmer_count * 3
+    else
+        food_units = farmer_count * 2
+```
