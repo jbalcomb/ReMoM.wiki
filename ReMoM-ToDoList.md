@@ -67,7 +67,7 @@ TODO(JimBalcomb,20231107): add the events to the 'Summary Window'
 [x] City_Production_Production()  
 [x] City_Gold_Production()  
 [x] City_Gold_Mainanence()  
-[ ] City_Research_Production()  
+[x] City_Research_Production()  
 [ ] City_Mana_Production()  
 
 [x] Terrain_Is_River()
