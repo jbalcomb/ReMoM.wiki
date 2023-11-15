@@ -60,20 +60,72 @@ TODO(JimBalcomb,20231107): add the events to the 'Summary Window'
 
 ### Calculations - Resources - Food
 
-[x] Get_Useable_City_Area()  
-[x] City_Map_Square_Is_Shared()  
-
 ### Next Turn
-[ ] All_City_Calculations()
-[ ] Do_City_Calculations()
+[ ] All_City_Calculations()  
+[ ] Do_City_Calculations()  
+[x] City_Food_Production()  
+[x] City_Production_Production()  
+[x] City_Gold_Production()  
+[x] City_Gold_Mainanence()  
+[ ] City_Research_Production()  
+[ ] City_Mana_Production()  
 
+[x] Terrain_Is_River()
+[x] Terrain_Is_Sailable()
+[x] City_Map_Square_Is_Shared()  
+[x] Get_Useable_City_Area()  
 
+[x] City_Food_Terrain()  
+[x] City_Food_WildGame()  
+[x] Map_Square_Food2()  
+
+[x] City_Rebel_Count()  
+[x] Map_Square_Production_Bonus()  
+
+[x] Map_Square_Gold_Bonus()
+[x] City_Road_Trade_Bonus()
+[x] Map_Square_Gold_Income()
+
+_CITIES[] s_CITY.food_units  
+_CITIES[] s_CITY.production_units  
+_CITIES[] s_CITY.gold_units  
+_CITIES[] s_CITY.Upkeep  
+_CITIES[] s_CITY.Research  
+_CITIES[] s_CITY.Power  
+
+```
 Do_City_Calculations()  
-    |-> CTY_GetFood()  
-        |-> CTY_GetTileFood()  
+
+    |-> City_Food_Production()  
+        |-> City_Food_Terrain()  
             |-> Get_Useable_City_Area()  
-            |-> j_TILE_GetFood()  
+            |-> Map_Square_Food2()  
                 |-> City_Map_Square_Is_Shared()  
+        |-> City_Food_WildGame()  
+
+    |-> City_Production_Production()  
+        |-> City_Rebel_Count()  
+        |-> Map_Square_Production_Bonus()  
+
+    |-> City_Gold_Production()  
+        |-> Get_Useable_City_Area()  
+        |-> Map_Square_Gold_Bonus()
+            |-> Terrain_Is_River()  
+            |-> Terrain_Is_Sailable()  
+        |-> City_Road_Trade_Bonus()  
+            |-> Test_Bit_Field()  
+        |-> City_Rebel_Count()  
+        |-> City_Rebel_Count()  
+        |-> Map_Square_Gold_Income()  
+            |-> City_Map_Square_Is_Shared()  
+
+    |-> City_Gold_Mainanence()  
+
+    |-> City_Research_Production()  
+
+    |-> City_Mana_Production()  
+
+```
 
 
 [ ] Get_Incomes()    <-| Main_Screen_Draw_Summary_Window()  
@@ -81,12 +133,12 @@ Do_City_Calculations()
 _players[] s_WIZARD.gold_reserve  <-| WIZ_GoldIncomes()  
 _players[] s_WIZARD.mana_reserve  
 
-_CITIES[] s_CITY.Power        <-| CTY_Recalculate()  
-_CITIES[] s_CITY.Research     <-| CTY_Recalculate()  
-_CITIES[] s_CITY.Upkeep       <-| CTY_Recalculate()  
-_CITIES[] s_CITY.Gold         <-| CTY_Recalculate()  
-_CITIES[] s_CITY.Production   <-| CTY_Recalculate()  
-_CITIES[] s_CITY.Food         <-| CTY_Recalculate()  
+_CITIES[] s_CITY.Power        <-| Do_City_Calculations()  
+_CITIES[] s_CITY.Research     <-| Do_City_Calculations()  
+_CITIES[] s_CITY.Upkeep       <-| Do_City_Calculations()  
+_CITIES[] s_CITY.Gold         <-| Do_City_Calculations()  
+_CITIES[] s_CITY.Production   <-| Do_City_Calculations()  
+_CITIES[] s_CITY.Food         <-| Do_City_Calculations()  
 
 
 
@@ -99,7 +151,7 @@ WIZ_GlobalsUpkeep()
 
 Next_Turn_Proc()  
 Next_Turn_Calc()  
-j_CTY_RecalculateAll()  
+All_City_Calculations()  
 j_WIZ_GoldIncomes()  
 j_WIZ_SetPowerBases()  
 j_WIZ_PowerIncomes()  
@@ -111,7 +163,7 @@ j_WIZ_ProcessGlobals()
 ...  
 j_WIZ_RecordHistory()  
 ...  
-j_CTY_RecalculateAll()  
+All_City_Calculations()  
 
 
 WIZ_GoldIncomes()  
