@@ -68,10 +68,10 @@ TODO(JimBalcomb,20231107): add the events to the 'Summary Window'
 [x] City_Gold_Production()  
 [x] City_Gold_Mainanence()  
 [x] City_Research_Production()  
-[ ] City_Mana_Production()  
+[x] City_Mana_Production()  
 
-[x] Terrain_Is_River()
-[x] Terrain_Is_Sailable()
+[x] Terrain_Is_River()  
+[x] Terrain_Is_Sailable()  
 [x] City_Map_Square_Is_Shared()  
 [x] Get_Useable_City_Area()  
 
@@ -82,16 +82,18 @@ TODO(JimBalcomb,20231107): add the events to the 'Summary Window'
 [x] City_Rebel_Count()  
 [x] Map_Square_Production_Bonus()  
 
-[x] Map_Square_Gold_Bonus()
-[x] City_Road_Trade_Bonus()
-[x] Map_Square_Gold_Income()
+[x] Map_Square_Gold_Bonus()  
+[x] City_Road_Trade_Bonus()  
+[x] Map_Square_Gold_Income()  
+
+[x] Map_Square_Magic_Power()  
 
 _CITIES[] s_CITY.food_units  
 _CITIES[] s_CITY.production_units  
 _CITIES[] s_CITY.gold_units  
-_CITIES[] s_CITY.Upkeep  
-_CITIES[] s_CITY.Research  
-_CITIES[] s_CITY.Power  
+_CITIES[] s_CITY.building_maintenance  
+_CITIES[] s_CITY.research_units  
+_CITIES[] s_CITY.mana_units  
 
 ```
 Do_City_Calculations()  
@@ -124,7 +126,9 @@ Do_City_Calculations()
     |-> City_Research_Production()  
 
     |-> City_Mana_Production()  
-
+        |-> Get_Useable_City_Area()  
+        |-> Map_Square_Magic_Power()  
+            |-> City_Map_Square_Is_Shared()  
 ```
 
 
