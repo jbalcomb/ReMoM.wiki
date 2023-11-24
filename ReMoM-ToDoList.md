@@ -60,6 +60,19 @@ TODO(JimBalcomb,20231107): add the events to the 'Summary Window'
 
 ### Calculations - Resources - Food
 
+### Calculations - Resources - Mana
+
+Magic Screen  
+Nominal Casting Skill  
+    Player_Base_Casting_Skill() + Player_Hero_Casting_Skill()  
+Base Casting Skill  
+    Player_Base_Casting_Skill()
+
+[x] Player_Base_Casting_Skill()  
+[x] Player_Hero_Casting_Skill()  
+
+
+
 ### Next Turn
 [ ] All_City_Calculations()  
 [ ] Do_City_Calculations()  
@@ -88,27 +101,72 @@ TODO(JimBalcomb,20231107): add the events to the 'Summary Window'
 
 [x] Map_Square_Magic_Power()  
 
+[x] Update_Players_Gold_Reserve()  
+[x] Players_Update_Magic_Power()  
+[x] Players_Apply_Magic_Power()  
+[ ] WIZ_ResearchProgress()  
+[ ] WIZ_ProcessUpkeep()  
+[ ] CTY_OutpostGrowth()  
+[ ] CTY_ProgressTurn()  
+[ ] CTY_CountNightshades()  
+
+[x] Players_Normal_Units()  
+
+[ ] Get_Power_Incomes()  
+[ ] Get_Power_Incomes_Base()  
+[ ] Get_Research_Bonus()  
+
+
+
+_players[] s_WIZARD.gold_reserve  
+_players[] s_WIZARD.mana_reserve  
+
+```
+Next_Turn_Proc()  
+    |-> Next_Turn_Calc()  
+        |-> All_City_Calculations()  
+
+        |-> Update_Players_Gold_Reserve()  
+            |-> Players_Normal_Units()  
+
+        |-> Players_Update_Magic_Power()  
+
+        |-> Players_Apply_Magic_Power()  
+            |-> Get_Power_Incomes()  
+                |-> Get_Power_Incomes_Base()  
+                |-> Get_Research_Bonus()  
+
+        |-> WIZ_ResearchProgress()  
+
+        |-> WIZ_ProcessUpkeep()  
+
+        |-> CTY_OutpostGrowth()  
+
+        |-> CTY_ProgressTurn()  
+
+        |-> CTY_CountNightshades()  
+
+```
+
+
+
 _CITIES[] s_CITY.food_units  
 _CITIES[] s_CITY.production_units  
 _CITIES[] s_CITY.gold_units  
 _CITIES[] s_CITY.building_maintenance  
 _CITIES[] s_CITY.research_units  
 _CITIES[] s_CITY.mana_units  
-
 ```
 Do_City_Calculations()  
-
     |-> City_Food_Production()  
         |-> City_Food_Terrain()  
             |-> Get_Useable_City_Area()  
             |-> Map_Square_Food2()  
                 |-> City_Map_Square_Is_Shared()  
         |-> City_Food_WildGame()  
-
     |-> City_Production_Production()  
         |-> City_Rebel_Count()  
         |-> Map_Square_Production_Bonus()  
-
     |-> City_Gold_Production()  
         |-> Get_Useable_City_Area()  
         |-> Map_Square_Gold_Bonus()
@@ -120,11 +178,8 @@ Do_City_Calculations()
         |-> City_Rebel_Count()  
         |-> Map_Square_Gold_Income()  
             |-> City_Map_Square_Is_Shared()  
-
     |-> City_Gold_Mainanence()  
-
     |-> City_Research_Production()  
-
     |-> City_Mana_Production()  
         |-> Get_Useable_City_Area()  
         |-> Map_Square_Magic_Power()  
