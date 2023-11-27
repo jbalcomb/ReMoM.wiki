@@ -1,6 +1,14 @@
 
 
 
+## Short-List
+    Main Screen - Summary Window - Gold Income  
+    Main Screen - Summary Window - Mana Income  
+    ArmyList Screen - Upkeep - Food
+    ArmyList Screen - Upkeep - Mana  
+
+
+
 
 [ ] Build button should be locked, even for Settlers when the location is invalid  
 
@@ -20,21 +28,21 @@ TODO(JimBalcomb,20231107): add the events to the 'Summary Window'
 
 
 
-[ ] Main Screen - Status Window - Gold Reserve  (Total Gold)  
-[ ] Main Screen - Status Window - Mana Reserve  (Total Mana)  
+[x] Main Screen - Status Window - Gold Reserve  (Total Gold)  
+[x] Main Screen - Status Window - Mana Reserve  (Total Mana)  
 
-[ ] Main Screen - SUmmary Window - Gold Income  
-[ ] Main Screen - SUmmary Window - Food Reserve  (Excess Food)  
-[ ] Main Screen - SUmmary Window - Mana Income  
+[ ] Main Screen - Summary Window - Gold Income  
+[x] Main Screen - Summary Window - Food Reserve  (Excess Food)  
+[ ] Main Screen - Summary Window - Mana Income  
 
-[ ] ArmyList Screen - Upkeep - Gold  
+[x] ArmyList Screen - Upkeep - Gold  
 [ ] ArmyList Screen - Upkeep - Mana  
 [ ] ArmyList Screen - Upkeep - Food  
 
-[ ] Magic Screen - Spell Casting Skill - Base  
-[ ] Magic Screen - Spell Casting Skill - Total  
-[ ] Magic Screen - Magic Reserve  
-[ ] Magic Screen - Power Base  
+[x] Magic Screen - Spell Casting Skill - Base  
+[x] Magic Screen - Spell Casting Skill - Total  
+[x] Magic Screen - Magic Reserve  
+[x] Magic Screen - Power Base  
 
 [ ] Magic Screen - Power Distribution - Mana  
 [ ] Magic Screen - Power Distribution - Research  
