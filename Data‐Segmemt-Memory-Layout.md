@@ -38,3 +38,6 @@ WZD dseg:9ECA
 struct s_WIZARD _players[NUM_PLAYERS];  
 
 WZD dseg:9EC2 00 00 00 00                                     _UNITS dd 0  
+
+WarpNode_SeedSave
+WZD dseg:7048  uint32_t WarpNode_SeedSave = 0x000F9F9B;  /* SPELLY — save/restore slot around warp-node animation Random() draws */
