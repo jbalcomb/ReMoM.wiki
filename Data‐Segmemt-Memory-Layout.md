@@ -32,9 +32,9 @@ WZD dseg:BD9C 00 00                                           _num_players dw 0
 WZD dseg:BD6E 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00+config_mom s_CONFIG_MOM_18 <0>
 WZD dseg:BD9E 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00+magic_set s_MAGIC_SET <0>
 
-_players
-MGC dseg:6900
-WZD dseg:9ECA
-struct s_WIZARD _players[NUM_PLAYERS];
+_players  
+MGC dseg:6900  
+WZD dseg:9ECA  
+struct s_WIZARD _players[NUM_PLAYERS];  
 
 WZD dseg:9EC2 00 00 00 00                                     _UNITS dd 0
