@@ -34,6 +34,6 @@ WZD dseg:BD9E 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00+magic_set s_MAGIC_
 
 _players
 WZD dseg:9ECA
-struct s_WIZARD * _players[6]
+struct s_WIZARD _players[NUM_PLAYERS];
 
 WZD dseg:9EC2 00 00 00 00                                     _UNITS dd 0
