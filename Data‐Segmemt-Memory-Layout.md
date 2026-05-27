@@ -33,6 +33,7 @@ WZD dseg:BD6E 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00+config_mom s_CONFI
 WZD dseg:BD9E 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00+magic_set s_MAGIC_SET <0>
 
 _players
+MGC dseg:6900
 WZD dseg:9ECA
 struct s_WIZARD _players[NUM_PLAYERS];
 
