@@ -1,364 +1,391 @@
-ABA4:0BD6                                                     ; =============== S U B R O U T I N E =======================================
-ABA4:0BD6                                                     ; Attributes: bp-based frame
-ABA4:0BD6                                                     proc Sort_Research_List far             ; CODE XREF: NX_j_Sort_Research_ListJ ...
-ABA4:0BD6                                                     realm_research_incomes= word ptr -1Ah
-ABA4:0BD6                                                     cost2= word ptr -0Eh
-ABA4:0BD6                                                     cost1= word ptr -0Ch
-ABA4:0BD6                                                     research_idx2= word ptr -0Ah
-ABA4:0BD6                                                     spell_idx2= word ptr -8
-ABA4:0BD6                                                     research_points= word ptr -6
-ABA4:0BD6                                                     research_bonus_percentage= word ptr -4
-ABA4:0BD6                                                     itr = word ptr -2
-ABA4:0BD6                                                     _player_idx= word ptr  6
-ABA4:0BD6                                                     count= word ptr  8
-ABA4:0BD6                                                     player_idx = di
-ABA4:0BD6                                                     research_idx1 = si
-ABA4:0BD6 000 55                                                  push bp
-ABA4:0BD7 002 8B EC                                               mov bp, sp
-ABA4:0BD9 002 83 EC 1A                                            sub sp, 1Ah
-ABA4:0BDC 01C 56                                                  push research_idx1
-ABA4:0BDD 01E 57                                                  push player_idx
-ABA4:0BDD
-ABA4:0BDD
-ABA4:0BDE 020 8B 7E 06                                            mov player_idx, [bp+_player_idx]
-ABA4:0BDE
-ABA4:0BDE
-ABA4:0BE1 020 9A 25 00 69 35                                      call j_Players_Update_Magic_Power
-ABA4:0BE1
-ABA4:0BE1
-ABA4:0BE6 020 57                                                  push player_idx                     ; Player_Index
-ABA4:0BE7 022 8D 46 FA                                            lea ax, [bp+research_points]
-ABA4:0BEA 022 50                                                  push ax                             ; Research@
-ABA4:0BEB 024 8D 46 FC                                            lea ax, [bp+research_bonus_percentage]
-ABA4:0BEE 024 50                                                  push ax                             ; Skill@
-ABA4:0BEF 026 8D 46 FC                                            lea ax, [bp+research_bonus_percentage]
-ABA4:0BF2 026 50                                                  push ax                             ; Mana@
-ABA4:0BF3 028 9A 70 00 69 35                                      call j_Player_Magic_Power_Distribution
-ABA4:0BF8 028 83 C4 08                                            add sp, 8
-ABA4:0BF8
-ABA4:0BF8
-ABA4:0BFB 020 C7 46 FE 00 00                                      mov [bp+itr], 0
-ABA4:0C00 020 EB 48                                               jmp short loc_AC68A
-ABA4:0C02                                                     ; ---------------------------------------------------------------------------
-ABA4:0C02                                                     loc_AC642:                              ; CODE XREF: Sort_Research_List+78j
-ABA4:0C02 020 8B 46 FE                                            mov ax, [bp+itr]
-ABA4:0C05 020 BA 28 00                                            mov dx, e_NUM_SPELLS_PER_MAGIC_REALM
-ABA4:0C08 020 F7 EA                                               imul dx
-ABA4:0C0A 020 40                                                  inc ax                              ; BUG: research bonus calculated using an arbitrary
-ABA4:0C0A                                                                                             ; spell of the realm, which won't always include all
-ABA4:0C0A                                                                                             ; relevant bonuses, and may also add wrong ones
-ABA4:0C0B 020 50                                                  push ax                             ; Spell_Index
-ABA4:0C0C 022 57                                                  push player_idx                     ; Player_Index
-ABA4:0C0D 024 9A 7A 00 69 35                                      call j_Player_Spell_Research_Bonus
-ABA4:0C12 024 59                                                  pop cx
-ABA4:0C13 022 59                                                  pop cx
-ABA4:0C14 020 89 46 FC                                            mov [bp+research_bonus_percentage], ax
-ABA4:0C14
-ABA4:0C14
-ABA4:0C17 020 33 C0                                               xor ax, ax
-ABA4:0C19 020 BA 64 00                                            mov dx, 100
-ABA4:0C1C 020 50                                                  push ax
-ABA4:0C1D 022 52                                                  push dx                             ; divisor
-ABA4:0C1E 024 8B 46 FA                                            mov ax, [bp+research_points]
-ABA4:0C21 024 99                                                  cwd
-ABA4:0C22 024 50                                                  push ax
-ABA4:0C23 026 8B 46 FC                                            mov ax, [bp+research_bonus_percentage]
-ABA4:0C26 026 52                                                  push dx
-ABA4:0C27 028 99                                                  cwd
-ABA4:0C28 028 59                                                  pop cx
-ABA4:0C29 026 5B                                                  pop bx
-ABA4:0C2A 024 9A FE 05 00 10                                      call LXMUL@                         ; #2 * #3 / #1
-ABA4:0C2F 024 52                                                  push dx
-ABA4:0C30 026 50                                                  push ax                             ; dividend
-ABA4:0C31 028 9A 34 06 00 10                                      call LDIV@                          ; #2 * #3 / #1
-ABA4:0C36 028 8B 56 FA                                            mov dx, [bp+research_points]
-ABA4:0C39 028 03 D0                                               add dx, ax
-ABA4:0C3B 028 8B 5E FE                                            mov bx, [bp+itr]
-ABA4:0C3E 028 D1 E3                                               shl bx, 1
-ABA4:0C40 028 8D 46 E6                                            lea ax, [bp+realm_research_incomes]
-ABA4:0C43 028 03 D8                                               add bx, ax
-ABA4:0C45 028 89 17                                               mov [bx], dx
-ABA4:0C45
-ABA4:0C45
-ABA4:0C47 028 FF 46 FE                                            inc [bp+itr]
-ABA4:0C4A                                                     loc_AC68A:                              ; CODE XREF: Sort_Research_List+2Aj
-ABA4:0C4A 028 83 7E FE 06                                         cmp [bp+itr], 6
-ABA4:0C4E 028 7C B2                                               jl  short loc_AC642
-ABA4:0C50 028 C7 46 F6 01 00                                      mov [bp+research_idx2], 1
-ABA4:0C55 028 E9 38 02                                            jmp loc_AC8D0
-ABA4:0C58                                                     ; ---------------------------------------------------------------------------
-ABA4:0C58                                                     loc_AC698:                              ; CODE XREF: Sort_Research_List+2C2j
-ABA4:0C58 028 8B C7                                               mov ax, player_idx
-ABA4:0C5A 028 BA C8 04                                            mov dx, size s_WIZARD
-ABA4:0C5D 028 F7 EA                                               imul dx
-ABA4:0C5F 028 8B 56 F6                                            mov dx, [bp+research_idx2]
-ABA4:0C62 028 D1 E2                                               shl dx, 1
-ABA4:0C64 028 03 C2                                               add ax, dx
-ABA4:0C66 028 8B D8                                               mov bx, ax
-ABA4:0C68 028 8B 87 FE 9E                                         mov ax, [_players.research_spells+bx]
-ABA4:0C6C 028 89 46 F8                                            mov [bp+spell_idx2], ax
-ABA4:0C6C
-ABA4:0C6C
-ABA4:0C6F 028 8B 46 F6                                            mov ax, [bp+research_idx2]
-ABA4:0C72 028 48                                                  dec ax
-ABA4:0C73 028 8B F0                                               mov research_idx1, ax
-ABA4:0C73
-ABA4:0C73
-ABA4:0C75 028 8B C7                                               mov ax, player_idx
-ABA4:0C77 028 BA C8 04                                            mov dx, size s_WIZARD
-ABA4:0C7A 028 F7 EA                                               imul dx
-ABA4:0C7C 028 8B D6                                               mov dx, research_idx1
-ABA4:0C7E 028 D1 E2                                               shl dx, 1
-ABA4:0C80 028 03 C2                                               add ax, dx
-ABA4:0C82 028 8B D8                                               mov bx, ax
-ABA4:0C84 028 8B 87 FE 9E                                         mov ax, [_players.research_spells+bx]
-ABA4:0C88 028 BA 24 00                                            mov dx, size s_SPELL_DATA
-ABA4:0C8B 028 F7 EA                                               imul dx
-ABA4:0C8D 028 C4 1E 2C 91                                         les bx, [spell_data_table]
-ABA4:0C91 028 03 D8                                               add bx, ax
-ABA4:0C93 028 26 8A 47 17                                         mov al, [es:bx+s_SPELL_DATA.magic_realm]
-ABA4:0C97 028 98                                                  cbw
-ABA4:0C98 028 D1 E0                                               shl ax, 1
-ABA4:0C9A 028 8D 56 E6                                            lea dx, [bp+realm_research_incomes]
-ABA4:0C9D 028 03 C2                                               add ax, dx
-ABA4:0C9F 028 8B D8                                               mov bx, ax
-ABA4:0CA1 028 83 3F 00                                            cmp [word ptr bx], 0
-ABA4:0CA4 028 75 24                                               jnz short loc_AC70A
-ABA4:0CA6 028 8B C7                                               mov ax, player_idx
-ABA4:0CA8 028 BA C8 04                                            mov dx, size s_WIZARD
-ABA4:0CAB 028 F7 EA                                               imul dx
-ABA4:0CAD 028 8B D6                                               mov dx, research_idx1
-ABA4:0CAF 028 D1 E2                                               shl dx, 1
-ABA4:0CB1 028 03 C2                                               add ax, dx
-ABA4:0CB3 028 8B D8                                               mov bx, ax
-ABA4:0CB5 028 8B 87 FE 9E                                         mov ax, [_players.research_spells+bx]
-ABA4:0CB9 028 BA 24 00                                            mov dx, size s_SPELL_DATA
-ABA4:0CBC 028 F7 EA                                               imul dx
-ABA4:0CBE 028 C4 1E 2C 91                                         les bx, [spell_data_table]
-ABA4:0CC2 028 03 D8                                               add bx, ax
-ABA4:0CC4 028 26 8B 47 1C                                         mov ax, [es:bx+s_SPELL_DATA.research_cost]
-ABA4:0CC8 028 EB 52                                               jmp short loc_AC75C
-ABA4:0CCA                                                     ; ---------------------------------------------------------------------------
-ABA4:0CCA                                                     loc_AC70A:                              ; CODE XREF: Sort_Research_List+CEj
-ABA4:0CCA 028 8B C7                                               mov ax, player_idx
-ABA4:0CCC 028 BA C8 04                                            mov dx, size s_WIZARD
-ABA4:0CCF 028 F7 EA                                               imul dx
-ABA4:0CD1 028 8B D6                                               mov dx, research_idx1
-ABA4:0CD3 028 D1 E2                                               shl dx, 1
-ABA4:0CD5 028 03 C2                                               add ax, dx
-ABA4:0CD7 028 8B D8                                               mov bx, ax
-ABA4:0CD9 028 8B 87 FE 9E                                         mov ax, [_players.research_spells+bx]
-ABA4:0CDD 028 BA 24 00                                            mov dx, size s_SPELL_DATA
-ABA4:0CE0 028 F7 EA                                               imul dx
-ABA4:0CE2 028 C4 1E 2C 91                                         les bx, [spell_data_table]
-ABA4:0CE6 028 03 D8                                               add bx, ax
-ABA4:0CE8 028 26 8A 47 17                                         mov al, [es:bx+s_SPELL_DATA.magic_realm]
-ABA4:0CEC 028 98                                                  cbw
-ABA4:0CED 028 D1 E0                                               shl ax, 1
-ABA4:0CEF 028 8D 56 E6                                            lea dx, [bp+realm_research_incomes]
-ABA4:0CF2 028 03 C2                                               add ax, dx
-ABA4:0CF4 028 50                                                  push ax
-ABA4:0CF5 02A 8B C7                                               mov ax, player_idx
-ABA4:0CF7 02A BA C8 04                                            mov dx, size s_WIZARD
-ABA4:0CFA 02A F7 EA                                               imul dx
-ABA4:0CFC 02A 8B D6                                               mov dx, research_idx1
-ABA4:0CFE 02A D1 E2                                               shl dx, 1
-ABA4:0D00 02A 03 C2                                               add ax, dx
-ABA4:0D02 02A 8B D8                                               mov bx, ax
-ABA4:0D04 02A 8B 87 FE 9E                                         mov ax, [_players.research_spells+bx]
-ABA4:0D08 02A BA 24 00                                            mov dx, size s_SPELL_DATA
-ABA4:0D0B 02A F7 EA                                               imul dx
-ABA4:0D0D 02A C4 1E 2C 91                                         les bx, [spell_data_table]
-ABA4:0D11 02A 03 D8                                               add bx, ax
-ABA4:0D13 02A 26 8B 47 1C                                         mov ax, [es:bx+s_SPELL_DATA.research_cost]
-ABA4:0D17 02A 33 D2                                               xor dx, dx
-ABA4:0D19 02A 5B                                                  pop bx
-ABA4:0D1A 028 F7 37                                               div [word ptr bx]
-ABA4:0D1C                                                     loc_AC75C:                              ; CODE XREF: Sort_Research_List+F2j
-ABA4:0D1C 028 89 46 F4                                            mov [bp+cost1], ax
-ABA4:0D1C
-ABA4:0D1C
-ABA4:0D1F 028 8B 46 F8                                            mov ax, [bp+spell_idx2]
-ABA4:0D22 028 BA 24 00                                            mov dx, size s_SPELL_DATA
-ABA4:0D25 028 F7 EA                                               imul dx
-ABA4:0D27 028 C4 1E 2C 91                                         les bx, [spell_data_table]
-ABA4:0D2B 028 03 D8                                               add bx, ax
-ABA4:0D2D 028 26 8A 47 17                                         mov al, [es:bx+s_SPELL_DATA.magic_realm]
-ABA4:0D31 028 98                                                  cbw
-ABA4:0D32 028 D1 E0                                               shl ax, 1
-ABA4:0D34 028 8D 56 E6                                            lea dx, [bp+realm_research_incomes]
-ABA4:0D37 028 03 C2                                               add ax, dx
-ABA4:0D39 028 8B D8                                               mov bx, ax
-ABA4:0D3B 028 83 3F 00                                            cmp [word ptr bx], 0
-ABA4:0D3E 028 75 14                                               jnz short loc_AC794
-ABA4:0D40
-ABA4:0D40                                                     if(realm_research_incomes[spell_data_table[spell_idx2].magic_realm] == 0)
-ABA4:0D40
-ABA4:0D40 028 8B 46 F8                                            mov ax, [bp+spell_idx2]
-ABA4:0D43 028 BA 24 00                                            mov dx, size s_SPELL_DATA
-ABA4:0D46 028 F7 EA                                               imul dx
-ABA4:0D48 028 C4 1E 2C 91                                         les bx, [spell_data_table]
-ABA4:0D4C 028 03 D8                                               add bx, ax
-ABA4:0D4E 028 26 8B 47 1C                                         mov ax, [es:bx+s_SPELL_DATA.research_cost]
-ABA4:0D52 028 EB 32                                               jmp short loc_AC7C6
-ABA4:0D54                                                     ; ---------------------------------------------------------------------------
-ABA4:0D54                                                     loc_AC794:                              ; CODE XREF: Sort_Research_List+168j
-ABA4:0D54 028 8B 46 F8                                            mov ax, [bp+spell_idx2]
-ABA4:0D57 028 BA 24 00                                            mov dx, size s_SPELL_DATA
-ABA4:0D5A 028 F7 EA                                               imul dx
-ABA4:0D5C 028 C4 1E 2C 91                                         les bx, [spell_data_table]
-ABA4:0D60 028 03 D8                                               add bx, ax
-ABA4:0D62 028 26 8A 47 17                                         mov al, [es:bx+s_SPELL_DATA.magic_realm]
-ABA4:0D66 028 98                                                  cbw
-ABA4:0D67 028 D1 E0                                               shl ax, 1
-ABA4:0D69 028 8D 56 E6                                            lea dx, [bp+realm_research_incomes]
-ABA4:0D6C 028 03 C2                                               add ax, dx
-ABA4:0D6E 028 50                                                  push ax
-ABA4:0D6F 02A 8B 46 F8                                            mov ax, [bp+spell_idx2]
-ABA4:0D72 02A BA 24 00                                            mov dx, size s_SPELL_DATA
-ABA4:0D75 02A F7 EA                                               imul dx
-ABA4:0D77 02A C4 1E 2C 91                                         les bx, [spell_data_table]
-ABA4:0D7B 02A 03 D8                                               add bx, ax
-ABA4:0D7D 02A 26 8B 47 1C                                         mov ax, [es:bx+s_SPELL_DATA.research_cost]
-ABA4:0D81 02A 33 D2                                               xor dx, dx
-ABA4:0D83 02A 5B                                                  pop bx
-ABA4:0D84 028 F7 37                                               div [word ptr bx]
-ABA4:0D86                                                     loc_AC7C6:                              ; CODE XREF: Sort_Research_List+17Cj
-ABA4:0D86 028 89 46 F2                                            mov [bp+cost2], ax
-ABA4:0D89 028 E9 DB 00                                            jmp loc_AC8A7
-ABA4:0D8C                                                     ; ---------------------------------------------------------------------------
-ABA4:0D8C                                                     loc_AC7CC:                              ; CODE XREF: Sort_Research_List+29Ej
-ABA4:0D8C 028 8B C7                                               mov ax, player_idx
-ABA4:0D8E 028 BA C8 04                                            mov dx, size s_WIZARD
-ABA4:0D91 028 F7 EA                                               imul dx
-ABA4:0D93 028 8B D6                                               mov dx, research_idx1
-ABA4:0D95 028 D1 E2                                               shl dx, 1
-ABA4:0D97 028 03 C2                                               add ax, dx
-ABA4:0D99 028 8B D8                                               mov bx, ax
-ABA4:0D9B 028 8B 87 FE 9E                                         mov ax, [_players.research_spells+bx]
-ABA4:0D9F 028 50                                                  push ax
-ABA4:0DA0 02A 8B C7                                               mov ax, player_idx
-ABA4:0DA2 02A BA C8 04                                            mov dx, size s_WIZARD
-ABA4:0DA5 02A F7 EA                                               imul dx
-ABA4:0DA7 02A 8B D6                                               mov dx, research_idx1
-ABA4:0DA9 02A D1 E2                                               shl dx, 1
-ABA4:0DAB 02A 03 C2                                               add ax, dx
-ABA4:0DAD 02A 8B D8                                               mov bx, ax
-ABA4:0DAF 02A 58                                                  pop ax
-ABA4:0DB0 028 89 87 00 9F                                         mov [(_players.research_spells+2)+bx], ax
-ABA4:0DB0
-ABA4:0DB0
-ABA4:0DB4 028 4E                                                  dec research_idx1
-ABA4:0DB4
-ABA4:0DB4
-ABA4:0DB5 028 83 FE FF                                            cmp research_idx1, -1
-ABA4:0DB8 028 7F 03                                               jg  short loc_AC7FD
-ABA4:0DBA 028 E9 AA 00                                            jmp loc_AC8A7
-ABA4:0DBD                                                     ; ---------------------------------------------------------------------------
-ABA4:0DBD                                                     loc_AC7FD:                              ; CODE XREF: Sort_Research_List+1E2j
-ABA4:0DBD 028 8B C7                                               mov ax, player_idx
-ABA4:0DBF 028 BA C8 04                                            mov dx, size s_WIZARD
-ABA4:0DC2 028 F7 EA                                               imul dx
-ABA4:0DC4 028 8B D6                                               mov dx, research_idx1
-ABA4:0DC6 028 D1 E2                                               shl dx, 1
-ABA4:0DC8 028 03 C2                                               add ax, dx
-ABA4:0DCA 028 8B D8                                               mov bx, ax
-ABA4:0DCC 028 8B 87 FE 9E                                         mov ax, [_players.research_spells+bx]
-ABA4:0DD0 028 BA 24 00                                            mov dx, size s_SPELL_DATA
-ABA4:0DD3 028 F7 EA                                               imul dx
-ABA4:0DD5 028 C4 1E 2C 91                                         les bx, [spell_data_table]
-ABA4:0DD9 028 03 D8                                               add bx, ax
-ABA4:0DDB 028 26 8A 47 17                                         mov al, [es:bx+s_SPELL_DATA.magic_realm]
-ABA4:0DDF 028 98                                                  cbw
-ABA4:0DE0 028 D1 E0                                               shl ax, 1
-ABA4:0DE2 028 8D 56 E6                                            lea dx, [bp+realm_research_incomes]
-ABA4:0DE5 028 03 C2                                               add ax, dx
-ABA4:0DE7 028 8B D8                                               mov bx, ax
-ABA4:0DE9 028 83 3F 00                                            cmp [word ptr bx], 0
-ABA4:0DEC 028 75 24                                               jnz short loc_AC852
-ABA4:0DEE 028 8B C7                                               mov ax, player_idx
-ABA4:0DF0 028 BA C8 04                                            mov dx, size s_WIZARD
-ABA4:0DF3 028 F7 EA                                               imul dx
-ABA4:0DF5 028 8B D6                                               mov dx, research_idx1
-ABA4:0DF7 028 D1 E2                                               shl dx, 1
-ABA4:0DF9 028 03 C2                                               add ax, dx
-ABA4:0DFB 028 8B D8                                               mov bx, ax
-ABA4:0DFD 028 8B 87 FE 9E                                         mov ax, [_players.research_spells+bx]
-ABA4:0E01 028 BA 24 00                                            mov dx, size s_SPELL_DATA
-ABA4:0E04 028 F7 EA                                               imul dx
-ABA4:0E06 028 C4 1E 2C 91                                         les bx, [spell_data_table]
-ABA4:0E0A 028 03 D8                                               add bx, ax
-ABA4:0E0C 028 26 8B 47 1C                                         mov ax, [es:bx+s_SPELL_DATA.research_cost]
-ABA4:0E10 028 EB 52                                               jmp short loc_AC8A4
-ABA4:0E12                                                     ; ---------------------------------------------------------------------------
-ABA4:0E12                                                     loc_AC852:                              ; CODE XREF: Sort_Research_List+216j
-ABA4:0E12 028 8B C7                                               mov ax, player_idx
-ABA4:0E14 028 BA C8 04                                            mov dx, size s_WIZARD
-ABA4:0E17 028 F7 EA                                               imul dx
-ABA4:0E19 028 8B D6                                               mov dx, research_idx1
-ABA4:0E1B 028 D1 E2                                               shl dx, 1
-ABA4:0E1D 028 03 C2                                               add ax, dx
-ABA4:0E1F 028 8B D8                                               mov bx, ax
-ABA4:0E21 028 8B 87 FE 9E                                         mov ax, [_players.research_spells+bx]
-ABA4:0E25 028 BA 24 00                                            mov dx, size s_SPELL_DATA
-ABA4:0E28 028 F7 EA                                               imul dx
-ABA4:0E2A 028 C4 1E 2C 91                                         les bx, [spell_data_table]
-ABA4:0E2E 028 03 D8                                               add bx, ax
-ABA4:0E30 028 26 8A 47 17                                         mov al, [es:bx+s_SPELL_DATA.magic_realm]
-ABA4:0E34 028 98                                                  cbw
-ABA4:0E35 028 D1 E0                                               shl ax, 1
-ABA4:0E37 028 8D 56 E6                                            lea dx, [bp+realm_research_incomes]
-ABA4:0E3A 028 03 C2                                               add ax, dx
-ABA4:0E3C 028 50                                                  push ax
-ABA4:0E3D 02A 8B C7                                               mov ax, player_idx
-ABA4:0E3F 02A BA C8 04                                            mov dx, size s_WIZARD
-ABA4:0E42 02A F7 EA                                               imul dx
-ABA4:0E44 02A 8B D6                                               mov dx, research_idx1
-ABA4:0E46 02A D1 E2                                               shl dx, 1
-ABA4:0E48 02A 03 C2                                               add ax, dx
-ABA4:0E4A 02A 8B D8                                               mov bx, ax
-ABA4:0E4C 02A 8B 87 FE 9E                                         mov ax, [_players.research_spells+bx]
-ABA4:0E50 02A BA 24 00                                            mov dx, size s_SPELL_DATA
-ABA4:0E53 02A F7 EA                                               imul dx
-ABA4:0E55 02A C4 1E 2C 91                                         les bx, [spell_data_table]
-ABA4:0E59 02A 03 D8                                               add bx, ax
-ABA4:0E5B 02A 26 8B 47 1C                                         mov ax, [es:bx+s_SPELL_DATA.research_cost]
-ABA4:0E5F 02A 33 D2                                               xor dx, dx
-ABA4:0E61 02A 5B                                                  pop bx
-ABA4:0E62 028 F7 37                                               div [word ptr bx]
-ABA4:0E64                                                     loc_AC8A4:                              ; CODE XREF: Sort_Research_List+23Aj
-ABA4:0E64 028 89 46 F4                                            mov [bp+cost1], ax
-ABA4:0E67                                                     loc_AC8A7:                              ; CODE XREF: Sort_Research_List+1B3j ...
-ABA4:0E67 028 83 FE FF                                            cmp research_idx1, -1
-ABA4:0E6A 028 7E 0B                                               jle short loc_AC8B7
-ABA4:0E6C 028 8B 46 F4                                            mov ax, [bp+cost1]
-ABA4:0E6F 028 3B 46 F2                                            cmp ax, [bp+cost2]
-ABA4:0E72 028 7E 03                                               jle short loc_AC8B7
-ABA4:0E74 028 E9 15 FF                                            jmp loc_AC7CC
-ABA4:0E77                                                     ; ---------------------------------------------------------------------------
-ABA4:0E77                                                     loc_AC8B7:                              ; CODE XREF: Sort_Research_List+294j ...
-ABA4:0E77 028 8B C7                                               mov ax, player_idx
-ABA4:0E79 028 BA C8 04                                            mov dx, size s_WIZARD
-ABA4:0E7C 028 F7 EA                                               imul dx
-ABA4:0E7E 028 8B D6                                               mov dx, research_idx1
-ABA4:0E80 028 D1 E2                                               shl dx, 1
-ABA4:0E82 028 03 C2                                               add ax, dx
-ABA4:0E84 028 8B 56 F8                                            mov dx, [bp+spell_idx2]
-ABA4:0E87 028 8B D8                                               mov bx, ax
-ABA4:0E89 028 89 97 00 9F                                         mov [(_players.research_spells+2)+bx], dx
-ABA4:0E89
-ABA4:0E89
-ABA4:0E8D 028 FF 46 F6                                            inc [bp+research_idx2]
-ABA4:0E90                                                     loc_AC8D0:                              ; CODE XREF: Sort_Research_List+7Fj
-ABA4:0E90 028 8B 46 F6                                            mov ax, [bp+research_idx2]
-ABA4:0E93 028 3B 46 08                                            cmp ax, [bp+count]
-ABA4:0E96 028 7D 03                                               jge short @@Done
-ABA4:0E98 028 E9 BD FD                                            jmp loc_AC698
-ABA4:0E9B                                                     ; ---------------------------------------------------------------------------
-ABA4:0E9B                                                     @@Done:                                 ; CODE XREF: Sort_Research_List+2C0j
-ABA4:0E9B 028 5F                                                  pop player_idx
-ABA4:0E9C 026 5E                                                  pop research_idx1
-ABA4:0E9D 024 8B E5                                               mov sp, bp
-ABA4:0E9F 00A 5D                                                  pop bp
-ABA4:0EA0 008 CB                                                  retf
-ABA4:0EA0                                                     endp Sort_Research_List
+5315:08DD                                                     ; =============== S U B R O U T I N E =======================================
+5315:08DD                                                     ; Attributes: bp-based frame
+5315:08DD                                                     ; int __cdecl __far Next_Unit_Nearest_Available(int player_idx, int *map_plane@)
+5315:08DD                                                     proc Next_Unit_Nearest_Available far    ; CODE XREF: NX_j_Next_Unit_Nearest_AvailableJ ...
+5315:08DD                                                     uu_flag= word ptr -16h
+5315:08DD                                                     tried_other_plane= word ptr -14h
+5315:08DD                                                     itr_wait_units= word ptr -12h
+5315:08DD                                                     Closest_Active_Unit= word ptr -10h
+5315:08DD                                                     Closest_Active_Dist= word ptr -0Eh
+5315:08DD                                                     Closest_Waiting_Unit= word ptr -0Ch
+5315:08DD                                                     Closest_Waiting_Dist= word ptr -0Ah
+5315:08DD                                                     itr_units= word ptr -8
+5315:08DD                                                     delta= word ptr -6
+5315:08DD                                                     all_done_none_available= word ptr -4
+5315:08DD                                                     done= word ptr -2
+5315:08DD                                                     player_idx= word ptr  6
+5315:08DD                                                     map_plane@= word ptr  8
+5315:08DD                                                     _DI_map_plane = di
+5315:08DD                                                     _SI_unit_idx = si
+5315:08DD 000 55                                                  push bp
+5315:08DE 002 8B EC                                               mov bp, sp
+5315:08E0 002 83 EC 16                                            sub sp, 16h
+5315:08E3 018 56                                                  push _SI_unit_idx
+5315:08E4 01A 57                                                  push _DI_map_plane
+5315:08E4
+5315:08E4
+5315:08E5 01C C7 46 F6 E8 03                                      mov [bp+Closest_Waiting_Dist], 1000
+5315:08EA 01C C7 46 F4 FF FF                                      mov [bp+Closest_Waiting_Unit], -1
+5315:08EF 01C C7 46 F2 E8 03                                      mov [bp+Closest_Active_Dist], 1000
+5315:08F4 01C C7 46 F0 FF FF                                      mov [bp+Closest_Active_Unit], -1
+5315:08F4
+5315:08F4
+5315:08F9 01C C7 46 EC 00 00                                      mov [bp+tried_other_plane], e_ST_FALSE
+5315:08F9
+5315:08F9
+5315:08FE 01C 8B 5E 08                                            mov bx, [bp+map_plane@]
+5315:0901 01C 8B 3F                                               mov _DI_map_plane, [bx]
+5315:0901
+5315:0901
+5315:0903 01C C7 46 EA FF FF                                      mov [bp+uu_flag], e_ST_UNDEFINED
+5315:0903
+5315:0903
+5315:0908 01C C7 46 FC 00 00                                      mov [bp+all_done_none_available], e_ST_FALSE
+5315:0908
+5315:0908
+5315:090D 01C C7 46 FE 00 00                                      mov [bp+done], e_ST_FALSE
+5315:090D
+5315:090D
+5315:0912 01C C7 46 F8 00 00                                      mov [bp+itr_units], 0
+5315:0917 01C E9 2C 02                                            jmp @@NextUnitIndex
+5315:091A                                                     ; ---------------------------------------------------------------------------
+5315:091A                                                     loc_53A6A:                              ; CODE XREF: Next_Unit_Nearest_Available+26Fj
+5315:091A 01C 8B 76 F8                                            mov _SI_unit_idx, [bp+itr_units]
+5315:091A
+5315:091A
+5315:091D 01C 8B C6                                               mov ax, _SI_unit_idx
+5315:091F 01C B1 05                                               mov cl, 5
+5315:0921 01C D3 E0                                               shl ax, cl
+5315:0923 01C C4 1E C2 9E                                         les bx, [_UNITS]
+5315:0927 01C 03 D8                                               add bx, ax
+5315:0929 01C 26 8A 47 03                                         mov al, [es:bx+s_UNIT.owner_idx]
+5315:092D 01C 98                                                  cbw
+5315:092E 01C 3B 46 06                                            cmp ax, [bp+player_idx]
+5315:0931 01C 74 03                                               jz  short loc_53A86
+5315:0933                                                     @@Jmp1_Check_Itr_Units:
+5315:0933 01C E9 DD 00                                            jmp @@Check_Itr_Units
+5315:0936                                                     ; ---------------------------------------------------------------------------
+5315:0936                                                     loc_53A86:                              ; CODE XREF: Next_Unit_Nearest_Available+54j
+5315:0936 01C 8B C6                                               mov ax, _SI_unit_idx
+5315:0938 01C B1 05                                               mov cl, 5
+5315:093A 01C D3 E0                                               shl ax, cl
+5315:093C 01C C4 1E C2 9E                                         les bx, [_UNITS]
+5315:0940 01C 03 D8                                               add bx, ax
+5315:0942 01C 26 8A 47 02                                         mov al, [es:bx+s_UNIT.wp]
+5315:0946 01C 98                                                  cbw
+5315:0947 01C 3B C7                                               cmp ax, _DI_map_plane
+5315:0949 01C 74 16                                               jz  short loc_53AB1
+5315:094B 01C 8B C6                                               mov ax, _SI_unit_idx
+5315:094D 01C B1 05                                               mov cl, 5
+5315:094F 01C D3 E0                                               shl ax, cl
+5315:0951 01C C4 1E C2 9E                                         les bx, [_UNITS]
+5315:0955 01C 03 D8                                               add bx, ax
+5315:0957 01C 26 83 7F 14 01                                      cmp [es:bx+s_UNIT.in_tower], e_ST_TRUE
+5315:095C 01C 74 03                                               jz  short loc_53AB1
+5315:095E                                                     ; __linkproc__ Jmp2_Check_Itr_Units
+5315:095E                                                     @@Jmp2_Check_Itr_Units:
+5315:095E 01C E9 B2 00                                            jmp @@Check_Itr_Units
+5315:0961                                                     ; ---------------------------------------------------------------------------
+5315:0961                                                     loc_53AB1:                              ; CODE XREF: Next_Unit_Nearest_Available+6Cj ...
+5315:0961 01C 8B C6                                               mov ax, _SI_unit_idx
+5315:0963 01C B1 05                                               mov cl, 5
+5315:0965 01C D3 E0                                               shl ax, cl
+5315:0967                                                     loc_53AB7:
+5315:0967 01C C4 1E C2 9E                                         les bx, [_UNITS]
+5315:096B 01C 03 D8                                               add bx, ax
+5315:096D 01C 26 80 7F 03 FF                                      cmp [es:bx+s_UNIT.owner_idx], e_ST_UNDEFINED_DB
+5315:0972 01C 75 03                                               jnz short loc_53AC7
+5315:0974                                                     @@Jmp3_Check_Itr_Units:
+5315:0974 01C E9 9C 00                                            jmp @@Check_Itr_Units
+5315:0977                                                     ; ---------------------------------------------------------------------------
+5315:0977                                                     loc_53AC7:                              ; CODE XREF: Next_Unit_Nearest_Available+95j
+5315:0977 01C 8B C6                                               mov ax, _SI_unit_idx
+5315:0979 01C B1 05                                               mov cl, 5
+5315:097B 01C D3 E0                                               shl ax, cl
+5315:097D 01C C4 1E C2 9E                                         les bx, [_UNITS]
+5315:0981 01C 03 D8                                               add bx, ax
+5315:0983 01C 26 80 7F 07 00                                      cmp [es:bx+s_UNIT.Finished], e_ST_FALSE
+5315:0988 01C 74 03                                               jz  short loc_53ADD
+5315:098A                                                     @@Jmp4_Check_Itr_Units:
+5315:098A 01C E9 86 00                                            jmp @@Check_Itr_Units
+5315:098D                                                     ; ---------------------------------------------------------------------------
+5315:098D                                                     loc_53ADD:                              ; CODE XREF: Next_Unit_Nearest_Available+ABj
+5315:098D 01C B8 3C 00                                            mov ax, e_WORLD_WIDTH
+5315:0990 01C 50                                                  push ax                             ; World Grid Width
+5315:0991 01E 8B C6                                               mov ax, _SI_unit_idx
+5315:0993 01E B1 05                                               mov cl, 5
+5315:0995 01E D3 E0                                               shl ax, cl
+5315:0997 01E C4 1E C2 9E                                         les bx, [_UNITS]
+5315:099B 01E 03 D8                                               add bx, ax
+5315:099D 01E 26 8A 47 01                                         mov al, [es:bx+s_UNIT.wy]
+5315:09A1 01E 98                                                  cbw
+5315:09A2 01E 50                                                  push ax                             ; y2
+5315:09A3 020 8B C6                                               mov ax, _SI_unit_idx
+5315:09A5 020 B1 05                                               mov cl, 5
+5315:09A7                                                     loc_53AF7:
+5315:09A7 020 D3 E0                                               shl ax, cl
+5315:09A9                                                     loc_53AF9:
+5315:09A9 020 C4 1E C2 9E                                         les bx, [_UNITS]
+5315:09AD 020 03 D8                                               add bx, ax
+5315:09AF 020 26 8A 07                                            mov al, [es:bx+s_UNIT.wx]
+5315:09B2 020 98                                                  cbw
+5315:09B3 020 50                                                  push ax                             ; x2
+5315:09B4 022 FF 36 82 BD                                         push [_active_world_y]              ; y1
+5315:09B8 024 FF 36 84 BD                                         push [_active_world_x]              ; x1
+5315:09BC 026 9A 48 01 F0 1D                                      call Delta_XY_With_Wrap
+5315:09C1 026 83 C4 0A                                            add sp, 0Ah
+5315:09C1
+5315:09C1
+5315:09C4 01C 89 46 FA                                            mov [bp+delta], ax
+5315:09C4
+5315:09C4
+5315:09C7 01C 8B C6                                               mov ax, _SI_unit_idx
+5315:09C9 01C B1 05                                               mov cl, 5
+5315:09CB 01C D3 E0                                               shl ax, cl
+5315:09CD 01C C4 1E C2 9E                                         les bx, [_UNITS]
+5315:09D1 01C 03 D8                                               add bx, ax
+5315:09D3 01C 26 8A 47 0B                                         mov al, [es:bx+s_UNIT.Status]
+5315:09D7 01C 98                                                  cbw
+5315:09D8 01C 3D 05 00                                            cmp ax, us_Wait                     ; 'MoM Demo': WAIT
+5315:09DB 01C 74 0E                                               jz  short @@UnitStatusWait
+5315:09DD
+5315:09DD                                                     _UNITS[unit_idx].Status != US_Wait
+5315:09DD
+5315:09DD 01C 3D 08 00                                            cmp ax, us_Purify
+5315:09E0 01C 74 07                                               jz  short @@Jmp5_Check_Itr_Units
+5315:09E2
+5315:09E2                                                     Status != Wait
+5315:09E2
+5315:09E2                                                     Status != Purify
+5315:09E2
+5315:09E2
+5315:09E2
+5315:09E2 01C 3D 64 00                                            cmp ax, us_Unknown_100
+5315:09E5 01C 74 17                                               jz  short @@Jmp6_Check_Itr_Units
+5315:09E7
+5315:09E7                                                     Status != Wait
+5315:09E7
+5315:09E7                                                     Status != Purify
+5315:09E7
+5315:09E7                                                     Status != Unknown
+5315:09E7
+5315:09E7 01C EB 17                                               jmp short loc_53B50
+5315:09E9                                                     ; ---------------------------------------------------------------------------
+5315:09E9
+5315:09E9                                                     _UNITS[unit_idx].Status != US_Wait
+5315:09E9
+5315:09E9                                                     _UNITS[unit_idx].Status == US_Purify
+5315:09E9
+5315:09E9                                                     @@Jmp5_Check_Itr_Units:                 ; CODE XREF: Next_Unit_Nearest_Available+103j
+5315:09E9 01C EB 28                                               jmp short @@Check_Itr_Units
+5315:09EB                                                     ; ---------------------------------------------------------------------------
+5315:09EB                                                     _UNITS[unit_idx].Status == US_Wait
+5315:09EB                                                     @@UnitStatusWait:                       ; CODE XREF: Next_Unit_Nearest_Available+FEj
+5315:09EB 01C 8B 46 F6                                            mov ax, [bp+Closest_Waiting_Dist]
+5315:09EE 01C 3B 46 FA                                            cmp ax, [bp+delta]
+5315:09F1 01C 7E 09                                               jle short @@Jmp8_Check_Itr_Units
+5315:09F3 01C 8B 46 FA                                            mov ax, [bp+delta]
+5315:09F6 01C 89 46 F6                                            mov [bp+Closest_Waiting_Dist], ax
+5315:09F6
+5315:09F6
+5315:09F9 01C 89 76 F4                                            mov [bp+Closest_Waiting_Unit], _SI_unit_idx
+5315:09FC                                                     @@Jmp8_Check_Itr_Units:                 ; CODE XREF: Next_Unit_Nearest_Available+114j
+5315:09FC 01C EB 15                                               jmp short @@Check_Itr_Units
+5315:09FE                                                     ; ---------------------------------------------------------------------------
+5315:09FE
+5315:09FE                                                     Status != Wait
+5315:09FE
+5315:09FE                                                     Status != Purify
+5315:09FE
+5315:09FE                                                     Status == US_Unknown_100
+5315:09FE
+5315:09FE                                                     @@Jmp6_Check_Itr_Units:                 ; CODE XREF: Next_Unit_Nearest_Available+108j
+5315:09FE 01C EB 13                                               jmp short @@Check_Itr_Units
+5315:0A00                                                     ; ---------------------------------------------------------------------------
+5315:0A00                                                     loc_53B50:                              ; CODE XREF: Next_Unit_Nearest_Available+10Aj
+5315:0A00 01C 8B 46 F2                                            mov ax, [bp+Closest_Active_Dist]
+5315:0A03 01C 3B 46 FA                                            cmp ax, [bp+delta]
+5315:0A06 01C 7E 09                                               jle short @@Jmp7_Check_Itr_Units
+5315:0A08 01C 8B 46 FA                                            mov ax, [bp+delta]
+5315:0A0B 01C 89 46 F2                                            mov [bp+Closest_Active_Dist], ax
+5315:0A0E 01C 89 76 F0                                            mov [bp+Closest_Active_Unit], _SI_unit_idx
+5315:0A11                                                     @@Jmp7_Check_Itr_Units:                 ; CODE XREF: Next_Unit_Nearest_Available+129j
+5315:0A11 01C EB 00                                               jmp short $+2
+5315:0A13                                                     @@Check_Itr_Units:                      ; CODE XREF: Next_Unit_Nearest_Available:@@Jmp1_Check_Itr_Unitsj ...
+5315:0A13 01C FF 46 F8                                            inc [bp+itr_units]
+5315:0A13
+5315:0A13
+5315:0A16 01C 8B 46 F8                                            mov ax, [bp+itr_units]
+5315:0A19 01C 3B 06 92 BD                                         cmp ax, [_units]
+5315:0A1D 01C 74 03                                               jz  short @@UseNearestUnits
+5315:0A1F
+5315:0A1F                                                     unit_idx != _unit
+5315:0A1F
+5315:0A1F 01C E9 24 01                                            jmp @@NextUnitIndex
+5315:0A22                                                     ; ---------------------------------------------------------------------------
+5315:0A22                                                     @@UseNearestUnits:                      ; CODE XREF: Next_Unit_Nearest_Available+140j
+5315:0A22 01C 83 7E F0 FF                                         cmp [bp+Closest_Active_Unit], e_ST_UNDEFINED
+5315:0A26 01C 74 03                                               jz  short loc_53B7B
+5315:0A28
+5315:0A28                                                     Closest_Active_Unit != ST_UNDEFINED
+5315:0A28
+5315:0A28 01C E9 DB 00                                            jmp loc_53C56
+5315:0A2B                                                     ; ---------------------------------------------------------------------------
+5315:0A2B                                                     Closest_Active_Unit != -1
+5315:0A2B                                                     loc_53B7B:                              ; CODE XREF: Next_Unit_Nearest_Available+149j
+5315:0A2B 01C 83 7E F4 FF                                         cmp [bp+Closest_Waiting_Unit], e_ST_UNDEFINED
+5315:0A2F 01C 75 43                                               jnz short loc_53BC4
+5315:0A31 01C 83 7E EC 01                                         cmp [bp+tried_other_plane], e_ST_TRUE
+5315:0A35 01C 75 0C                                               jnz short loc_53B93
+5315:0A37 01C C7 46 FE 01 00                                      mov [bp+done], e_ST_TRUE
+5315:0A37
+5315:0A37
+5315:0A3C 01C C7 46 FC 01 00                                      mov [bp+all_done_none_available], e_ST_TRUE
+5315:0A41 01C EB 2E                                               jmp short loc_53BC1
+5315:0A43                                                     ; ---------------------------------------------------------------------------
+5315:0A43                                                     loc_53B93:                              ; CODE XREF: Next_Unit_Nearest_Available+158j
+5315:0A43 01C C7 46 EC 01 00                                      mov [bp+tried_other_plane], e_ST_TRUE
+5315:0A48 01C 8B C7                                               mov ax, _DI_map_plane
+5315:0A4A 01C 40                                                  inc ax
+5315:0A4B 01C BB 02 00                                            mov bx, 2
+5315:0A4E 01C 99                                                  cwd
+5315:0A4F 01C F7 FB                                               idiv bx
+5315:0A51 01C 8B FA                                               mov _DI_map_plane, dx
+5315:0A53 01C C7 46 F6 E8 03                                      mov [bp+Closest_Waiting_Dist], 1000
+5315:0A58 01C C7 46 F4 FF FF                                      mov [bp+Closest_Waiting_Unit], e_ST_UNDEFINED
+5315:0A5D 01C C7 46 F2 E8 03                                      mov [bp+Closest_Active_Dist], 1000
+5315:0A62 01C C7 46 F0 FF FF                                      mov [bp+Closest_Active_Unit], e_ST_UNDEFINED
+5315:0A67 01C C7 46 EA FF FF                                      mov [bp+uu_flag], e_ST_UNDEFINED
+5315:0A6C 01C C7 46 F8 00 00                                      mov [bp+itr_units], 0
+5315:0A71                                                     loc_53BC1:                              ; CODE XREF: Next_Unit_Nearest_Available+164j
+5315:0A71 01C E9 90 00                                            jmp loc_53C54
+5315:0A74                                                     ; ---------------------------------------------------------------------------
+5315:0A74
+5315:0A74                                                     Closest_Waiting_Unit != ST_UNDEFINED
+5315:0A74
+5315:0A74                                                     loc_53BC4:                              ; CODE XREF: Next_Unit_Nearest_Available+152j
+5315:0A74 01C 83 FF 02                                            cmp _DI_map_plane, 2
+5315:0A77 01C 75 02                                               jnz short loc_53BCB
+5315:0A79 01C 33 FF                                               xor _DI_map_plane, _DI_map_plane
+5315:0A7B                                                     loc_53BCB:                              ; CODE XREF: Next_Unit_Nearest_Available+19Aj
+5315:0A7B 01C 8B 5E 08                                            mov bx, [bp+map_plane@]
+5315:0A7E 01C 89 3F                                               mov [bx], _DI_map_plane
+5315:0A7E
+5315:0A7E
+5315:0A80 01C 8B 46 F4                                            mov ax, [bp+Closest_Waiting_Unit]
+5315:0A83 01C A3 8E BD                                            mov [_unit], ax
+5315:0A83
+5315:0A83
+5315:0A86 01C C7 46 FE 01 00                                      mov [bp+done], e_ST_TRUE
+5315:0A86
+5315:0A86
+5315:0A8B 01C A1 8E BD                                            mov ax, [_unit]
+5315:0A8E 01C B1 05                                               mov cl, 5
+5315:0A90 01C D3 E0                                               shl ax, cl
+5315:0A92 01C C4 1E C2 9E                                         les bx, [_UNITS]
+5315:0A96 01C 03 D8                                               add bx, ax
+5315:0A98 01C 26 8A 07                                            mov al, [es:bx+s_UNIT.wx]
+5315:0A9B 01C 98                                                  cbw
+5315:0A9C 01C A3 84 BD                                            mov [_active_world_x], ax
+5315:0A9C
+5315:0A9C
+5315:0A9F 01C A1 8E BD                                            mov ax, [_unit]
+5315:0AA2 01C B1 05                                               mov cl, 5
+5315:0AA4 01C D3 E0                                               shl ax, cl
+5315:0AA6 01C C4 1E C2 9E                                         les bx, [_UNITS]
+5315:0AAA 01C 03 D8                                               add bx, ax
+5315:0AAC 01C 26 8A 47 01                                         mov al, [es:bx+s_UNIT.wy]
+5315:0AB0 01C 98                                                  cbw
+5315:0AB1 01C A3 82 BD                                            mov [_active_world_y], ax
+5315:0AB1
+5315:0AB1
+5315:0AB4 01C C7 46 EE 00 00                                      mov [bp+itr_wait_units], 0
+5315:0AB9 01C EB 40                                               jmp short loc_53C4B
+5315:0ABB                                                     ; ---------------------------------------------------------------------------
+5315:0ABB                                                     loc_53C0B:                              ; CODE XREF: Next_Unit_Nearest_Available+225j
+5315:0ABB 01C 8B 46 EE                                            mov ax, [bp+itr_wait_units]
+5315:0ABE 01C B1 05                                               mov cl, 5
+5315:0AC0 01C D3 E0                                               shl ax, cl
+5315:0AC2 01C C4 1E C2 9E                                         les bx, [_UNITS]
+5315:0AC6 01C 03 D8                                               add bx, ax
+5315:0AC8 01C 26 8A 47 03                                         mov al, [es:bx+s_UNIT.owner_idx]
+5315:0ACC 01C 98                                                  cbw
+5315:0ACD 01C 3B 46 06                                            cmp ax, [bp+player_idx]
+5315:0AD0 01C 75 26                                               jnz short loc_53C48
+5315:0AD2 01C 8B 46 EE                                            mov ax, [bp+itr_wait_units]
+5315:0AD5 01C B1 05                                               mov cl, 5
+5315:0AD7 01C D3 E0                                               shl ax, cl
+5315:0AD9 01C C4 1E C2 9E                                         les bx, [_UNITS]
+5315:0ADD 01C 03 D8                                               add bx, ax
+5315:0ADF 01C 26 80 7F 0B 05                                      cmp [es:bx+s_UNIT.Status], us_Wait  ; 'MoM Demo': WAIT
+5315:0AE4 01C 75 12                                               jnz short loc_53C48
+5315:0AE6 01C 8B 46 EE                                            mov ax, [bp+itr_wait_units]
+5315:0AE9 01C B1 05                                               mov cl, 5
+5315:0AEB 01C D3 E0                                               shl ax, cl
+5315:0AED 01C C4 1E C2 9E                                         les bx, [_UNITS]
+5315:0AF1 01C 03 D8                                               add bx, ax
+5315:0AF3 01C 26 C6 47 0B 00                                      mov [es:bx+s_UNIT.Status], us_Ready ; 'MoM Demo': NO ORDERS
+5315:0AF8                                                     loc_53C48:                              ; CODE XREF: Next_Unit_Nearest_Available+1F3j ...
+5315:0AF8 01C FF 46 EE                                            inc [bp+itr_wait_units]
+5315:0AFB                                                     loc_53C4B:                              ; CODE XREF: Next_Unit_Nearest_Available+1DCj
+5315:0AFB 01C 8B 46 EE                                            mov ax, [bp+itr_wait_units]
+5315:0AFE 01C 3B 06 92 BD                                         cmp ax, [_units]
+5315:0B02 01C 7C B7                                               jl  short loc_53C0B
+5315:0B04                                                     loc_53C54:                              ; CODE XREF: Next_Unit_Nearest_Available:loc_53BC1j
+5315:0B04 01C EB 40                                               jmp short @@NextUnitIndex
+5315:0B06                                                     ; ---------------------------------------------------------------------------
+5315:0B06
+5315:0B06                                                     Closest_Active_Unit != ST_UNDEFINED
+5315:0B06
+5315:0B06                                                     loc_53C56:                              ; CODE XREF: Next_Unit_Nearest_Available+14Bj
+5315:0B06 01C C7 46 FE 01 00                                      mov [bp+done], e_ST_TRUE
+5315:0B06
+5315:0B06
+5315:0B0B 01C 83 FF 02                                            cmp _DI_map_plane, 2
+5315:0B0E 01C 75 02                                               jnz short loc_53C62
+5315:0B10 01C 33 FF                                               xor _DI_map_plane, _DI_map_plane
+5315:0B12                                                     loc_53C62:                              ; CODE XREF: Next_Unit_Nearest_Available+231j
+5315:0B12 01C 8B 5E 08                                            mov bx, [bp+map_plane@]
+5315:0B15 01C 89 3F                                               mov [bx], _DI_map_plane
+5315:0B15
+5315:0B15
+5315:0B17 01C 8B 46 F0                                            mov ax, [bp+Closest_Active_Unit]
+5315:0B1A 01C A3 8E BD                                            mov [_unit], ax
+5315:0B1A
+5315:0B1A
+5315:0B1D 01C A1 8E BD                                            mov ax, [_unit]
+5315:0B20 01C B1 05                                               mov cl, 5
+5315:0B22 01C D3 E0                                               shl ax, cl
+5315:0B24 01C C4 1E C2 9E                                         les bx, [_UNITS]
+5315:0B28 01C 03 D8                                               add bx, ax
+5315:0B2A 01C 26 8A 07                                            mov al, [es:bx+s_UNIT.wx]
+5315:0B2D 01C 98                                                  cbw
+5315:0B2E 01C A3 84 BD                                            mov [_active_world_x], ax
+5315:0B2E
+5315:0B2E
+5315:0B31 01C A1 8E BD                                            mov ax, [_unit]
+5315:0B34 01C B1 05                                               mov cl, 5
+5315:0B36 01C D3 E0                                               shl ax, cl
+5315:0B38 01C C4 1E C2 9E                                         les bx, [_UNITS]
+5315:0B3C 01C 03 D8                                               add bx, ax
+5315:0B3E 01C 26 8A 47 01                                         mov al, [es:bx+s_UNIT.wy]
+5315:0B42 01C 98                                                  cbw
+5315:0B43 01C A3 82 BD                                            mov [_active_world_y], ax
+5315:0B46                                                     @@NextUnitIndex:                        ; CODE XREF: Next_Unit_Nearest_Available+3Aj ...
+5315:0B46 01C 83 7E FE 00                                         cmp [bp+done], e_ST_FALSE
+5315:0B4A 01C 75 03                                               jnz short @@Done
+5315:0B4C 01C E9 CB FD                                            jmp loc_53A6A
+5315:0B4F                                                     ; ---------------------------------------------------------------------------
+5315:0B4F                                                     @@Done:                                 ; CODE XREF: Next_Unit_Nearest_Available+26Dj
+5315:0B4F 01C 8B 46 FC                                            mov ax, [bp+all_done_none_available]
+5315:0B4F
+5315:0B4F
+5315:0B52 01C EB 00                                               jmp short $+2
+5315:0B52
+5315:0B52
+5315:0B54 01C 5F                                                  pop _DI_map_plane
+5315:0B55 01A 5E                                                  pop _SI_unit_idx
+5315:0B56 018 8B E5                                               mov sp, bp
+5315:0B58 002 5D                                                  pop bp
+5315:0B59 000 CB                                                  retf
+5315:0B59                                                     endp Next_Unit_Nearest_Available
