@@ -1,9 +1,9 @@
 
 MAGIC.EXE  
 Search: "magic.exe"  
-MGC  3158:0248  __EXENAME__ db 'magic.exe',0,0,0  
+MGC  3158:0248  `__EXENAME__` db 'magic.exe',0,0,0  
 Search: "wizards.exe"  
-MGC  31D1:303E  cnst_EXESwap_File db 'WIZARDS.EXE'  
+MGC  31D1:303E  `cnst_EXESwap_File` db 'WIZARDS.EXE'  
 
 ---
 
