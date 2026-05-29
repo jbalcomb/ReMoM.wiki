@@ -4,6 +4,8 @@ Search: "magic.exe"
 MGC  3158:0248  `__EXENAME__` db 'magic.exe',0,0,0  
 Search: "wizards.exe"  
 MGC  31D1:303E  `cnst_EXESwap_File` db 'WIZARDS.EXE'  
+Data-Segment Signature
+MGC  31D1:0000  00 00 00 00 42 6F 72 6C 61 6E 64 20 43 2B 2B 20 2D 20 43 6F 70 79 72 69 67 68 74 20 31 39 39 31 20 42 6F 72 6C 61 6E 64 20 49 6E 74 6C 2E 00  ; 0,0,0,0,'Borland C++ - Copyright 1991 Borland Intl.',0  
 
 ---
 
