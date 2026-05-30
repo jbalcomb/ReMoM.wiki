@@ -1,40 +1,49 @@
-3590:0000                                                 ; ===========================================================================
-3590:0000                                                 ; Segment type: Pure code
-3590:0000                                                 segment stub125 para public 'CODE' use16
-3590:0000                                                     assume cs:stub125
-3590:0000                                                     assume es:nothing, ss:nothing, ds:dseg, fs:nothing, gs:nothing
-3590:0000 CD 3F 00 00 00 7F 06 00 66 0A A4 00 05 00 00 00+stru_35900  = _stub_descr ptr $
-3590:0000 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00     db 0CDh, 3Fh                        ; int_code
-3590:0000                                                     dw 0                                ; memswap
-3590:0000                                                     dd 67F00h                           ; fileoff
-3590:0000                                                     dw 0A66h                            ; codesize
-3590:0000                                                     dw 0A4h                             ; relsize
-3590:0000                                                     dw 5                                ; nentries
-3590:0000                                                     dw 0                                ; prevstub
-3590:0000                                                     db 10h dup(0)                       ; workarea
-3590:0020                                                 ; =============== S U B R O U T I N E =======================================
-3590:0020                                                 ; Attributes: thunk
-3590:0020                                                 proc j_Settings_Screen_Draw far         ; DATA XREF: Settings_Screen+281o
-3590:0020 EA B8 03 FC A8                                      jmp Settings_Screen_Draw
-3590:0020                                                 endp j_Settings_Screen_Draw
-3590:0025                                                 ; =============== S U B R O U T I N E =======================================
-3590:0025                                                 ; Attributes: thunk
-3590:0025                                                 proc j_Settings_Screen far              ; CODE XREF: Load_Screen+461P
-3590:0025 EA 00 00 FC A8                                      jmp Settings_Screen
-3590:0025                                                 endp j_Settings_Screen
-3590:002A                                                 ; =============== S U B R O U T I N E =======================================
-3590:002A                                                 ; Attributes: thunk
-3590:002A                                                 proc j_GAME_ResetSettings far
-3590:002A EA 4E 09 FC A8                                      jmp Set_Default_Game_Settings
-3590:002A                                                 endp j_GAME_ResetSettings
-3590:002F                                                 ; =============== S U B R O U T I N E =======================================
-3590:002F                                                 ; Attributes: thunk
-3590:002F                                                 proc j_HLP_Load_Settings far
-3590:002F EA 33 0A FC A8                                      jmp Set_Settings_Screen_Help_List
-3590:002F                                                 endp j_HLP_Load_Settings
-3590:0034                                                 ; =============== S U B R O U T I N E =======================================
-3590:0034                                                 ; Attributes: thunk
-3590:0034                                                 proc j_Load_MAGIC_SET far               ; CODE XREF: _main+5DP ...
-3590:0034 EA 27 08 FC A8                                      jmp Load_MAGIC_SET
-3590:0034                                                 endp j_Load_MAGIC_SET
-3590:0034                                                 ends stub125
+4558:05AA 56                                                  push _SI_FileHandle
+4558:05AB B8 01 00                                            mov ax, 1
+4558:05AE 50                                                  push ax                             ; nitems
+4558:05AF B8 02 00                                            mov ax, 2
+4558:05B2 50                                                  push ax                             ; size
+4558:05B3 33 C0                                               xor ax, ax
+4558:05B5 50                                                  push ax                             ; buffer_sgmt
+4558:05B6 B8 8E BD                                            mov ax, offset _unit
+4558:05B9 50                                                  push ax                             ; ptr
+4558:05BA 9A 78 00 9A 16                                      call gfread
+4558:05BF 83 C4 0A                                            add sp, 0Ah
+
+169A:0078                                                 proc gfread far                         ; CODE XREF: UU_GUI_LoadClickFile+32P ...
+169A:0078                                                 ptr = dword ptr  6
+169A:0078                                                 size= word ptr  0Ah
+169A:0078                                                 nitems= word ptr  0Ch
+169A:0078                                                 uu_file_handle= word ptr  0Eh
+169A:0078 55                                                  push bp
+169A:0079 8B EC                                               mov bp, sp
+169A:0079
+169A:0079
+169A:007B 8B 46 0A                                            mov ax, [bp+size]
+169A:007E F7 6E 0C                                            imul [bp+nitems]
+169A:0081 A3 E6 E5                                            mov [_gf_bsize], ax
+169A:0081
+169A:0081
+169A:0084 83 7E 08 00                                         cmp [word ptr bp+ptr+2], 0
+169A:0088 75 05                                               jnz short loc_16A2F
+169A:008A 8C D8                                               mov ax, ds
+169A:008C 89 46 08                                            mov [word ptr bp+ptr+2], ax
+169A:008F                                                 loc_16A2F:                              ; CODE XREF: gfread+10j
+169A:008F 1E                                                  push ds
+169A:008F
+169A:008F
+169A:0090 8B 1E E8 E5                                         mov bx, [_gf_fhandle]
+169A:0094 8B 0E E6 E5                                         mov cx, [_gf_bsize]
+169A:0098 8B 46 08                                            mov ax, [word ptr bp+ptr+2]
+169A:009B 8E D8                                               mov ds, ax
+169A:009D 8B 56 06                                            mov dx, [word ptr bp+ptr]
+169A:00A0 B4 3F                                               mov ah, 3Fh
+169A:00A2 CD 21                                               int 21h                             ; DOS - 2+ - READ FROM FILE WITH HANDLE
+169A:00A2                                                                                         ; BX = file handle, CX = number of bytes to read
+169A:00A2                                                                                         ; DS:DX -> buffer
+169A:00A4 1F                                                  pop ds
+169A:00A4
+169A:00A4
+169A:00A5 5D                                                  pop bp
+169A:00A6 CB                                                  retf
+169A:00A6                                                 endp gfread
