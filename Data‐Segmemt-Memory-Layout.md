@@ -35,9 +35,22 @@ int16_t _units;
 
 int16_t _cities;  
 
+dseg:87C2 00 00                                               _human_player_idx dw 0
+dseg:87C4 00 00                                               _unit dw 0                              ; DATA XREF: Save_SAVE_GAM+1A7t ...
+dseg:87C6 00 00                                               _turn dw 0                              ; DATA XREF: Save_SAVE_GAM+18Fo ...
+dseg:87C8 00 00                                               _units dw 0                             ; DATA XREF: Save_SAVE_GAM+177o ...
+dseg:87CA                                                     ; int cities
+dseg:87CA 00 00                                               _cities dw 0                            ; DATA XREF: Save_SAVE_GAM+15Fo ...
+dseg:87CC 00 00                                               _difficulty dw 0                        ; DATA XREF: Save_SAVE_GAM+147o ...
+ 00 00                                               _magic dw 0                             ; DATA XREF: Save_SAVE_GAM+12Fo ...
+ 00 00                                               _landsize dw 0                          ; DATA XREF: Save_SAVE_GAM+117o ...
+
+
 int16_t _difficulty;  
-int16_t _magic;  
+MGC dseg:87CEint16_t _magic;  
+MGC dseg:87D0
 int16_t _landsize;  
+MGC dseg:87D2
 int16_t _num_players;  
 
 WZD dseg:BD94 00 00                                           _cities dw 0  
