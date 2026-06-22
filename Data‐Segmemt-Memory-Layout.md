@@ -84,9 +84,17 @@ MGC 31D1:89E2
 WZD 36AA:9CCC  
 struct s_NODE * _NODES;  
 
-36AA:9CD0 00 00 00 00                                     _landmasses dd 0                        ; DATA XREF: Save_SAVE_GAM+223r ...
-36AA:9CD4 00 00 00 00                                     UU_TBL_2 dd 0                           ; DATA XREF: Save_SAVE_GAM+20Ar ...
-36AA:9CD8 00 00 00 00                                     UU_TBL_1 dd 0                           ; DATA XREF: Save_SAVE_GAM+1F1r ...
+_landmasses  
+MGC 31D1:89E6  
+WZD 36AA:9CD0  
+
+UU_TBL_2  
+MGC 31D1:89EA  
+WZD 36AA:9CD4  
+
+UU_TBL_1  
+MGC 31D1:89EE  
+WZD 36AA:9CD8  
 
 _world_maps  
 MGC 31D1:89F2  
