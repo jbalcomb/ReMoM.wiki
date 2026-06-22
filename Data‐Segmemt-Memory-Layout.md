@@ -63,21 +63,30 @@ MGC dseg:6900
 WZD dseg:9ECA  
 struct s_WIZARD _players[NUM_PLAYERS];  
 
-_UNITS
-WZD dseg:9EC2 00 00 00 00                                     _UNITS dd 0  
+_UNITS  
+MGC 31D1:68F8  
+WZD dseg:9EC2  
+struct s_UNIT * _UNITS;  
 
 _CITIES
-36AA:9CBC 00 00 00 00                                     _CITIES dd 0                            ; DATA XREF: Save_SAVE_GAM+2B9r ...
-struct s_CITY * _CITIES;
+MGC 31D1:89D2
+WZD 36AA:9CBC  
+struct s_CITY * _CITIES;  
 
-struct s_LAIR * _LAIRS;
-36AA:9CC0 00 00 00 00                                     _LAIRS dd 0                             ; DATA XREF: Save_SAVE_GAM+287r ...
+_LAIRS  
+MGC 31D1:89D6  
+WZD 36AA:9CC0  
+struct s_LAIR * _LAIRS;  
 
-struct s_TOWER * _TOWERS;
-36AA:9CC4 00 00 00 00                                     _TOWERS dd 0                            ; DATA XREF: Save_SAVE_GAM+26Er ...
+_TOWERS  
+MGC 31D1:89DA  
+WZD 36AA:9CC4  
+struct s_TOWER * _TOWERS;  
 
-struct s_FORTRESS * _FORTRESSES;
-36AA:9CC8 00 00 00 00                                     _FORTRESSES dd 0                        ; DATA XREF: Save_SAVE_GAM+255r ...
+_FORTRESSES  
+MGC 31D1:89DE  
+WZD 36AA:9CC8  
+struct s_FORTRESS * _FORTRESSES;  
 
 _NODES  
 MGC 31D1:89E2  
