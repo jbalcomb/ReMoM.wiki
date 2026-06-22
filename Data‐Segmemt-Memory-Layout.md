@@ -87,6 +87,7 @@ struct s_NODE * _NODES;
 _landmasses  
 MGC 31D1:89E6  
 WZD 36AA:9CD0  
+uint8_t * _landmasses;  
 
 UU_TBL_2  
 MGC 31D1:89EA  
