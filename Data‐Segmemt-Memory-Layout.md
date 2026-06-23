@@ -26,9 +26,9 @@ WZD dseg:5E92
 uint32_t RNG_AI_Turn_Seed = 0x00002A57;  /*     10839d  00000000000000000010101001010111b */  
 
 _human_player_idx  
-MGC dseg:87C2
+MGC dseg:87C2  
 _unit  
-MGC dseg:87C4
+MGC dseg:87C4  
 _turn  
 MGC dseg:87C6  
 WZD dseg:BD90  
@@ -68,8 +68,20 @@ MGC 31D1:68F8
 WZD dseg:9EC2  
 struct s_UNIT * _UNITS;  
 
-_CITIES
-MGC 31D1:89D2
+36AA:9CA4 00 00 00 00                                     movepath_cost_map dd 0                  ; DATA XREF: Reset_City_Road_Connection_Bitfields+234r ...
+36AA:9CAC 00 00 00 00                                     movement_mode_cost_maps dd 0            ; DATA XREF: Save_SAVE_GAM+322r ...
+
+36AA:9CB0 00 00 00 00                                     _square_explored dd 0                   ; DATA XREF: Save_SAVE_GAM+304r ...
+
+36AA:9CB4 00 00 00 00                                     _map_square_flags dd 0                  ; DATA XREF: Save_SAVE_GAM+354r ...
+
+_map_square_terrain_specials
+MGC 36AA:9CB8  
+
+uint8_t * _map_square_terrain_specials;
+
+_CITIES  
+MGC 31D1:89D2  
 WZD 36AA:9CBC  
 struct s_CITY * _CITIES;  
 
@@ -112,9 +124,9 @@ WZD 36AA:9CDC
 uint8_t * _world_maps;  
 int16_t (*p_world_map)[WORLD_HEIGHT][WORLD_WIDTH];  
 
-36AA:9D1C 00 00                                           World_Data_Extra dw 0                   ; DATA XREF: UU_WrldDatBuf_Reset+7r ...
-36AA:9D1E 00 00                                           g_graphics_cache_seg dw 0               ; DATA XREF: zzzCity_Screen_Load_Pictures+4r ...
-36AA:9D20 00 00                                           World_Data dw 0                         ; DATA XREF: Diplomacy_Screen_Load__WIP+1Ar ...
+36AA:9D1C 00 00                                           World_Data_Extra dw 0                   ; DATA XREF: UU_WrldDatBuf_Reset+7r ...  
+36AA:9D1E 00 00                                           g_graphics_cache_seg dw 0               ; DATA XREF: zzzCity_Screen_Load_Pictures+4r ...  
+36AA:9D20 00 00                                           World_Data dw 0                         ; DATA XREF: Diplomacy_Screen_Load__WIP+1Ar ...  
 
-WarpNode_SeedSave
-WZD dseg:7048  uint32_t WarpNode_SeedSave = 0x000F9F9B;  /* SPELLY — save/restore slot around warp-node animation Random() draws */
+WarpNode_SeedSave  
+WZD dseg:7048  uint32_t WarpNode_SeedSave = 0x000F9F9B;  /* SPELLY — save/restore slot around warp-node animation Random() draws */  
