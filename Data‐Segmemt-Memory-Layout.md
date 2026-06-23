@@ -71,9 +71,9 @@ struct s_UNIT * _UNITS;
 movepath_cost_map  
 MGC 36AA:9CA4  
 WZD 31D1:89BA  
-struct s_MOVE_PATH * movepath_cost_map;
+struct s_MOVE_PATH * movepath_cost_map;  
 
-movement_mode_cost_maps 
+movement_mode_cost_maps  
 MGC 36AA:9CAC  
 WZD 31D1:89C2  
 struct s_MOVE_MODE_COST_MAPS * movement_mode_cost_maps;  
@@ -88,10 +88,10 @@ MGC 36AA:9CB4
 WZD 31D1:89CA  
 uint8_t * _map_square_flags;  
 
-_map_square_terrain_specials
+_map_square_terrain_specials  
 MGC 36AA:9CB8  
 WZD 31D1:89CE  
-uint8_t * _map_square_terrain_specials;
+uint8_t * _map_square_terrain_specials;  
 
 _CITIES  
 MGC 31D1:89D2  
