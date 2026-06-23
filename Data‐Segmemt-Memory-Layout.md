@@ -68,16 +68,29 @@ MGC 31D1:68F8
 WZD dseg:9EC2  
 struct s_UNIT * _UNITS;  
 
-36AA:9CA4 00 00 00 00                                     movepath_cost_map dd 0                  ; DATA XREF: Reset_City_Road_Connection_Bitfields+234r ...
-36AA:9CAC 00 00 00 00                                     movement_mode_cost_maps dd 0            ; DATA XREF: Save_SAVE_GAM+322r ...
+movepath_cost_map  
+MGC 36AA:9CA4  
+WZD 31D1:89BA  
+struct s_MOVE_PATH * movepath_cost_map;
 
-36AA:9CB0 00 00 00 00                                     _square_explored dd 0                   ; DATA XREF: Save_SAVE_GAM+304r ...
+movement_mode_cost_maps 
+MGC 36AA:9CAC  
+WZD 31D1:89C2  
+struct s_MOVE_MODE_COST_MAPS * movement_mode_cost_maps;  
 
-36AA:9CB4 00 00 00 00                                     _map_square_flags dd 0                  ; DATA XREF: Save_SAVE_GAM+354r ...
+_square_explored  
+MGC 36AA:9CB0  
+WZD 31D1:89C6  
+uint8_t * _square_explored;  
+
+_map_square_flags  
+MGC 36AA:9CB4  
+WZD 31D1:89CA  
+uint8_t * _map_square_flags;  
 
 _map_square_terrain_specials
 MGC 36AA:9CB8  
-
+WZD 31D1:89CE  
 uint8_t * _map_square_terrain_specials;
 
 _CITIES  
