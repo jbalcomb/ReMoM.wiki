@@ -63,34 +63,29 @@ MGC dseg:6900
 WZD dseg:9ECA  
 struct s_WIZARD _players[NUM_PLAYERS];  
 
-_UNITS  
-MGC 31D1:68F8  
-WZD dseg:9EC2  
-struct s_UNIT * _UNITS;  
-
 movepath_cost_map  
-MGC 36AA:9CA4  
-WZD 31D1:89BA  
+MGC 31D1:89BA  
+WZD 36AA:9CA4  
 struct s_MOVE_PATH * movepath_cost_map;  
 
 movement_mode_cost_maps  
-MGC 36AA:9CAC  
-WZD 31D1:89C2  
+MGC 31D1:89C2  
+WZD 36AA:9CAC  
 struct s_MOVE_MODE_COST_MAPS * movement_mode_cost_maps;  
 
 _square_explored  
-MGC 36AA:9CB0  
-WZD 31D1:89C6  
+MGC 31D1:89C6  
+WZD 36AA:9CB0  
 uint8_t * _square_explored;  
 
 _map_square_flags  
-MGC 36AA:9CB4  
-WZD 31D1:89CA  
+MGC 31D1:89CA  
+WZD 36AA:9CB4  
 uint8_t * _map_square_flags;  
 
 _map_square_terrain_specials  
-MGC 36AA:9CB8  
-WZD 31D1:89CE  
+MGC 31D1:89CE  
+WZD 36AA:9CB8  
 uint8_t * _map_square_terrain_specials;  
 
 _CITIES  
@@ -140,6 +135,11 @@ int16_t (*p_world_map)[WORLD_HEIGHT][WORLD_WIDTH];
 36AA:9D1C 00 00                                           World_Data_Extra dw 0                   ; DATA XREF: UU_WrldDatBuf_Reset+7r ...  
 36AA:9D1E 00 00                                           g_graphics_cache_seg dw 0               ; DATA XREF: zzzCity_Screen_Load_Pictures+4r ...  
 36AA:9D20 00 00                                           World_Data dw 0                         ; DATA XREF: Diplomacy_Screen_Load__WIP+1Ar ...  
+
+_UNITS  
+MGC 31D1:68F8  
+WZD 36AA:9EC2  
+struct s_UNIT * _UNITS;  
 
 WarpNode_SeedSave  
 WZD dseg:7048  uint32_t WarpNode_SeedSave = 0x000F9F9B;  /* SPELLY — save/restore slot around warp-node animation Random() draws */  
