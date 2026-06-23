@@ -33,16 +33,22 @@ _turn
 MGC dseg:87C6  
 WZD dseg:BD90  
 int16_t _turn;  
+
 _units  
 WZD dseg:BD92  
 MGC dseg:87C8  
 int16_t _units;  
+
+_cities  
 MGC dseg:87CA  
 WZD dseg:BD94  
 int16_t _cities;  
+
+_difficulty  
 MGC dseg:87CC  
 WZD dseg:BD96  
 int16_t _difficulty;  
+
 MGC dseg:87CE  
 WZD dseg:BD98  
 int16_t _magic;  
