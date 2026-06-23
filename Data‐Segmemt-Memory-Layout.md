@@ -121,10 +121,12 @@ uint8_t * _landmasses;
 UU_TBL_2  
 MGC 31D1:89EA  
 WZD 36AA:9CD4  
+int8_t *  UU_TBL_2;  
 
 UU_TBL_1  
 MGC 31D1:89EE  
 WZD 36AA:9CD8  
+int8_t *  UU_TBL_1;  
 
 _world_maps  
 MGC 31D1:89F2  
