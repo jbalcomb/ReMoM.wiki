@@ -151,3 +151,13 @@ struct s_UNIT * _UNITS;
 
 WarpNode_SeedSave  
 WZD dseg:7048  uint32_t WarpNode_SeedSave = 0x000F9F9B;  /* SPELLY — save/restore slot around warp-node animation Random() draws */  
+
+_ITEMS  
+MGC 31D1:64B0  
+WZD dseg:9136  
+struct s_ITEM * _ITEMS;  
+
+_HEROES2  
+MGC 31D1:65AC  
+WZD dseg:9232  
+struct s_HEROES * _HEROES2[NUM_PLAYERS];  
