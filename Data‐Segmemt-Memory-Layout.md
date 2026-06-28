@@ -127,12 +127,12 @@ uint8_t * _landmasses;
 UU_TBL_2  
 MGC 31D1:89EA  
 WZD 36AA:9CD4  
-int8_t *  UU_TBL_2;  
+int8_t *  connectivity_grid_sea;  
 
 UU_TBL_1  
 MGC 31D1:89EE  
 WZD 36AA:9CD8  
-int8_t *  UU_TBL_1;  
+int8_t *  connectivity_grid_land;  
 
 _world_maps  
 MGC 31D1:89F2  
@@ -161,3 +161,8 @@ _HEROES2
 MGC 31D1:65AC  
 WZD dseg:9232  
 struct s_HEROES * _HEROES2[NUM_PLAYERS];  
+
+hero_names_table  
+MGC 31D1:68FC  
+WZD dseg:9EC6  
+struct s_INACTV_HERO * hero_names_table;  
