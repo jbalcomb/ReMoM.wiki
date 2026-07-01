@@ -162,6 +162,52 @@ MGC 31D1:65AC
 WZD dseg:9232  
 struct s_HEROES * _HEROES2[NUM_PLAYERS];  
 
+_ai_landmass_dock_squares_heads  
+WZD 36AA:9D2A  
+int16_t * _ai_landmass_dock_squares_heads[NUM_PLANES];  
+_ai_landmass_dock_squares_lists  
+WZD 36AA:9D32  
+int16_t * _ai_landmass_dock_squares_lists[NUM_PLANES];  
+_ai_landmass_dock_squares_wy_array  
+WZD 36AA:9D3A  
+int8_t * _ai_landmass_dock_squares_wy_array[NUM_PLANES];  
+_ai_landmass_dock_squares_wx_array  
+WZD 36AA:9D42  
+int8_t * _ai_landmass_dock_squares_wx_array[NUM_PLANES];  
+_ai_own_stack_count  
+WZD 36AA:9D4A  
+int16_t _ai_own_stack_count;  
+_ai_own_stack_unit_list  
+WZD 36AA:9D4C  
+int16_t * _ai_own_stack_unit_list[MAX_AI_STACKS];  
+_ai_own_stack_unit_count  
+WZD 36AA:9E8C  
+SAMB_ptr _ai_own_stack_unit_count;  
+_ai_own_stack_type  
+WZD 36AA:9E90  
+SAMB_ptr _ai_own_stack_type;  
+_ai_own_stack_wp  
+WZD 36AA:9E94  
+SAMB_ptr _ai_own_stack_wp;  
+_ai_own_stack_wy  
+WZD 36AA:9E98  
+SAMB_ptr _ai_own_stack_wy;  
+_ai_own_stack_wx  
+WZD 36AA:9E9C  
+SAMB_ptr _ai_own_stack_wx;  
+_ai_landmass_land_squares_heads  
+WZD 36AA:9EA0  
+int16_t * _ai_landmass_land_squares_heads[NUM_PLANES];  
+_ai_landmass_land_squares_lists  
+WZD 36AA:9EA8  
+int16_t * _ai_landmass_land_squares_lists[NUM_PLANES];  
+_ai_landmass_land_squares_wy_array  
+WZD 36AA:9EB0  
+int8_t * _ai_landmass_land_squares_wy_array[NUM_PLANES];  
+_ai_landmass_land_squares_wx_array  
+WZD 36AA:9EB8  
+int8_t * _ai_landmass_land_squares_wx_array[NUM_PLANES];  
+
 hero_names_table  
 MGC 31D1:68FC  
 WZD dseg:9EC6  
