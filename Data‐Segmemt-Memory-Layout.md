@@ -1,4 +1,15 @@
 
+g_mouse_x  
+MGC  31D1:4394  
+WZD  36AA:78C2  
+int16_t g_mouse_x = 158;  
+g_mouse_y  
+MGC  31D1:4396  
+WZD  36AA:78C4  
+int16_t g_mouse_y = 100;  
+
+
+
 MAGIC.EXE  
 Search: "magic.exe"  
 MGC  3158:0248  `__EXENAME__` db 'magic.exe',0,0,0  
